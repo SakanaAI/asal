@@ -1,0 +1,31 @@
+{
+  "model": "google/siglip-base-patch16-224",
+  "revision": "7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed",
+  "snapshot": "/home/sparky/Documents/School/CS 4880/coralai-food-movement-batch/.cache/hf-siglip/hub/models--google--siglip-base-patch16-224/snapshots/7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed",
+  "file_sha256": {
+    "config.json": "cd85b3d28829722820bcb89a2cfbb4160e55fd359249a3044da724166a8d9688",
+    "tokenizer_config.json": "d6423dae508cc3a129d22ea443841c111832a1a73125b8f25ea8736951698bcb",
+    "preprocessor_config.json": "d11ccb80f15d358a11bdb070e92e2d889005874b7db15823d5f10d9b2533b14a",
+    "special_tokens_map.json": "2b6a1ff67a27e0df9ac0c7d93250fc0d87431c7b366b3d5669217104f9088a26",
+    "tokenizer.json": "c6e405cb7c670d56636a9402c81023a55bc6c3c53d89cf02b92f5c5005bfe920",
+    "spiece.model": "1e5036bed065526c3c212dfbe288752391797c4bb1a284aa18c9a0b23fcaf8ec",
+    "model.safetensors": "2c63cb7d1f2e95ba501893cbb8faeb4ea9a3af295498d35097126228659c2af8"
+  },
+  "prompt": "branching colonies",
+  "view": "rgb",
+  "processor_class": "SiglipProcessor",
+  "text_padding": "max_length",
+  "text_max_length": 64,
+  "attention": "eager",
+  "dtype": "float32",
+  "sigmoid_applied": false,
+  "batch_size": 10,
+  "model_load_seconds": 0.7757358290000411,
+  "repeat_max_abs_logit_diff": 0.0,
+  "single_vs_batch_abs_logit_diff": 1.9073486328125e-06,
+  "n_runs": 10,
+  "n_frames": 200,
+  "within_run_correlation_caveat": "Descriptive within-run associations across 20 correlated frames per simulation only; NOT independent replicates.",
+  "python": "/home/sparky/Documents/School/CS 4880/coralai-food-movement-batch/.cache/venv-siglip/bin/python",
+  "platform": "Linux-7.3.4-200.fc44.x86_64-x86_64-with-glibc2.43"
+}

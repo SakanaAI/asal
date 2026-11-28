@@ -1,0 +1,295 @@
+{
+  "schema_version": 1,
+  "completed_runs": 20,
+  "planned_runs": 20,
+  "missing_or_failed_runs": [],
+  "matched_updates_representative": {
+    "path": "/home/sparky/Documents/School/CS 4880/coralai-food-movement-batch/results/week14/food_movement_batch/report/matched_updates_comparison.png",
+    "representative_seed": 1101,
+    "updates": [
+      0,
+      250,
+      500,
+      750,
+      1000
+    ]
+  },
+  "condition_statistics": {
+    "fixed": {
+      "completed": 5,
+      "planned": 5,
+      "endpoint_occupied": {
+        "n": 5,
+        "mean": 17829.4,
+        "sd": 12658.083911082278,
+        "median": 11889.0,
+        "min": 4370.0,
+        "max": 35935.0
+      },
+      "endpoint_inside_source": {
+        "n": 5,
+        "mean": 2766.0,
+        "sd": 2419.8652855066125,
+        "median": 2057.0,
+        "min": 797.0,
+        "max": 6708.0
+      },
+      "endpoint_fraction_of_source": {
+        "n": 5,
+        "mean": 0.3754581240667843,
+        "sd": 0.32847363723450695,
+        "median": 0.27921813492602143,
+        "min": 0.10818514999321298,
+        "max": 0.9105470340708566
+      },
+      "endpoint_genome_shannon_bits": {
+        "n": 5,
+        "mean": 3.136371932316081,
+        "sd": 0.9315062129975422,
+        "median": 3.174878778844346,
+        "min": 2.181939142218619,
+        "max": 4.268108171399326
+      }
+    },
+    "slower": {
+      "completed": 5,
+      "planned": 5,
+      "endpoint_occupied": {
+        "n": 5,
+        "mean": 18232.6,
+        "sd": 12986.525104892378,
+        "median": 14125.0,
+        "min": 2909.0,
+        "max": 35861.0
+      },
+      "endpoint_inside_source": {
+        "n": 5,
+        "mean": 2701.8,
+        "sd": 2207.6841259564285,
+        "median": 2787.0,
+        "min": 466.0,
+        "max": 5988.0
+      },
+      "endpoint_fraction_of_source": {
+        "n": 5,
+        "mean": 0.366743586263065,
+        "sd": 0.2996720681357986,
+        "median": 0.37830867381566446,
+        "min": 0.06325505633229266,
+        "max": 0.8128138998235374
+      },
+      "endpoint_genome_shannon_bits": {
+        "n": 5,
+        "mean": 3.094725866793625,
+        "sd": 0.9135518621487757,
+        "median": 3.1914847526074572,
+        "min": 1.8005443366129759,
+        "max": 4.2642920154419
+      }
+    },
+    "faster": {
+      "completed": 5,
+      "planned": 5,
+      "endpoint_occupied": {
+        "n": 5,
+        "mean": 19809.0,
+        "sd": 12080.279653219954,
+        "median": 14589.0,
+        "min": 8091.0,
+        "max": 37463.0
+      },
+      "endpoint_inside_source": {
+        "n": 5,
+        "mean": 2452.0,
+        "sd": 1397.86837720867,
+        "median": 2342.0,
+        "min": 859.0,
+        "max": 4437.0
+      },
+      "endpoint_fraction_of_source": {
+        "n": 5,
+        "mean": 0.33283561829781455,
+        "sd": 0.18974730245807922,
+        "median": 0.31790416723225196,
+        "min": 0.11660105877562102,
+        "max": 0.6022804397991041
+      },
+      "endpoint_genome_shannon_bits": {
+        "n": 5,
+        "mean": 2.8170131853254983,
+        "sd": 1.183411636814652,
+        "median": 3.139126560536945,
+        "min": 1.458443516794642,
+        "max": 4.200134827155294
+      }
+    },
+    "slower_reverses": {
+      "completed": 5,
+      "planned": 5,
+      "endpoint_occupied": {
+        "n": 5,
+        "mean": 17727.4,
+        "sd": 12937.49306473244,
+        "median": 12883.0,
+        "min": 2838.0,
+        "max": 35744.0
+      },
+      "endpoint_inside_source": {
+        "n": 5,
+        "mean": 2619.8,
+        "sd": 2243.122421982358,
+        "median": 2050.0,
+        "min": 412.0,
+        "max": 5900.0
+      },
+      "endpoint_fraction_of_source": {
+        "n": 5,
+        "mean": 0.35561286819600924,
+        "sd": 0.30448247888996305,
+        "median": 0.27826795167639473,
+        "min": 0.05592507126374372,
+        "max": 0.8008687389710872
+      },
+      "endpoint_genome_shannon_bits": {
+        "n": 5,
+        "mean": 3.1511328909290697,
+        "sd": 0.8875029785733982,
+        "median": 3.1893218555415563,
+        "min": 1.9459443680154294,
+        "max": 4.277965467917712
+      }
+    }
+  },
+  "paired_statistics": {
+    "slower_minus_fixed": {
+      "n_pairs": 5,
+      "occupied_diff_endpoint": {
+        "n": 5,
+        "mean": 403.2,
+        "sd": 1388.9534549436853,
+        "median": 145.0,
+        "min": -1461.0,
+        "max": 2236.0
+      },
+      "same_mask_inside_diff_endpoint": {
+        "n": 5,
+        "mean": 1065.0,
+        "sd": 1361.5999779670974,
+        "median": 553.0,
+        "min": -228.0,
+        "max": 3155.0
+      },
+      "same_mask_fraction_diff_endpoint": {
+        "n": 5,
+        "mean": 0.14456359440749286,
+        "sd": 0.18482421310806263,
+        "median": 0.07506447672051038,
+        "min": -0.03094882584498439,
+        "max": 0.4282611646531831
+      },
+      "positive_negative_zero_same_mask": {
+        "positive": 4,
+        "negative": 1,
+        "zero": 0
+      }
+    },
+    "faster_minus_fixed": {
+      "n_pairs": 5,
+      "occupied_diff_endpoint": {
+        "n": 5,
+        "mean": 1979.6,
+        "sd": 1234.731671254933,
+        "median": 1528.0,
+        "min": 573.0,
+        "max": 3721.0
+      },
+      "same_mask_inside_diff_endpoint": {
+        "n": 5,
+        "mean": 1179.0,
+        "sd": 864.5383160970947,
+        "median": 973.0,
+        "min": 244.0,
+        "max": 2083.0
+      },
+      "same_mask_fraction_diff_endpoint": {
+        "n": 5,
+        "mean": 0.16003800732998508,
+        "sd": 0.11735283237370635,
+        "median": 0.1320754716981132,
+        "min": 0.03312067327270259,
+        "max": 0.2827473869960635
+      },
+      "positive_negative_zero_same_mask": {
+        "positive": 5,
+        "negative": 0,
+        "zero": 0
+      }
+    },
+    "slower_reverses_minus_fixed": {
+      "n_pairs": 5,
+      "occupied_diff_endpoint": {
+        "n": 5,
+        "mean": -102.0,
+        "sd": 916.4013858566561,
+        "median": 21.0,
+        "min": -1532.0,
+        "max": 994.0
+      },
+      "same_mask_inside_diff_endpoint": {
+        "n": 5,
+        "mean": -146.2,
+        "sd": 484.2238118886761,
+        "median": -24.0,
+        "min": -808.0,
+        "max": 493.0
+      },
+      "same_mask_fraction_diff_endpoint": {
+        "n": 5,
+        "mean": -0.01984525587077508,
+        "sd": 0.06572876501814526,
+        "median": -0.003257771141577304,
+        "min": -0.10967829509976924,
+        "max": 0.06692004886656712
+      },
+      "positive_negative_zero_same_mask": {
+        "positive": 1,
+        "negative": 4,
+        "zero": 0
+      }
+    },
+    "slower_reverses_minus_slower": {
+      "n_pairs": 5,
+      "occupied_diff_endpoint": {
+        "n": 5,
+        "mean": -505.2,
+        "sd": 557.9692643864893,
+        "median": -124.0,
+        "min": -1242.0,
+        "max": -71.0
+      },
+      "same_mask_inside_diff_endpoint": {
+        "n": 5,
+        "mean": 160.4,
+        "sd": 382.06648636068564,
+        "median": 10.0,
+        "min": -102.0,
+        "max": 836.0
+      },
+      "same_mask_fraction_diff_endpoint": {
+        "n": 5,
+        "mean": 0.02177277046287498,
+        "sd": 0.05186188222623668,
+        "median": 0.0013574046423238768,
+        "min": -0.013845527351703543,
+        "max": 0.11347902809827609
+      },
+      "positive_negative_zero_same_mask": {
+        "positive": 4,
+        "negative": 1,
+        "zero": 0
+      }
+    }
+  },
+  "vision_scoring_present": false,
+  "vision_status": "not_run"
+}

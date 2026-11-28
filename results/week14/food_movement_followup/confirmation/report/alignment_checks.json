@@ -1,0 +1,253 @@
+{
+  "completed_runs": 10,
+  "planned_runs": 10,
+  "per_run": {
+    "fixed/seed_1106": {
+      "screenshots_pixel_verified": 21,
+      "checkpoint_states_verified": 21,
+      "checkpoint_entropy_verified": 21,
+      "max_reserve_capacity_array_abs_diff": 0.0,
+      "max_remaining_capacity_abs_diff": 0.0,
+      "events_reconciled_with_resource_metrics": true,
+      "step_log_alignment": {
+        "population_column": "n_alive",
+        "rows_checked": 100,
+        "aligned_at_step_plus_1": true,
+        "aligned_mismatches": 0,
+        "aligned_total_energy_max_abs_diff": 0.001029150138492696,
+        "rows_differing_if_unaligned_at_logged_step": 97,
+        "max_abs_diff_if_unaligned": 2964
+      }
+    },
+    "fixed/seed_1107": {
+      "screenshots_pixel_verified": 21,
+      "checkpoint_states_verified": 21,
+      "checkpoint_entropy_verified": 21,
+      "max_reserve_capacity_array_abs_diff": 0.0,
+      "max_remaining_capacity_abs_diff": 0.0,
+      "events_reconciled_with_resource_metrics": true,
+      "step_log_alignment": {
+        "population_column": "n_alive",
+        "rows_checked": 100,
+        "aligned_at_step_plus_1": true,
+        "aligned_mismatches": 0,
+        "aligned_total_energy_max_abs_diff": 0.0004682986364059616,
+        "rows_differing_if_unaligned_at_logged_step": 96,
+        "max_abs_diff_if_unaligned": 3132
+      }
+    },
+    "fixed/seed_1108": {
+      "screenshots_pixel_verified": 21,
+      "checkpoint_states_verified": 21,
+      "checkpoint_entropy_verified": 21,
+      "max_reserve_capacity_array_abs_diff": 0.0,
+      "max_remaining_capacity_abs_diff": 0.0,
+      "events_reconciled_with_resource_metrics": true,
+      "step_log_alignment": {
+        "population_column": "n_alive",
+        "rows_checked": 100,
+        "aligned_at_step_plus_1": true,
+        "aligned_mismatches": 0,
+        "aligned_total_energy_max_abs_diff": 0.0008466264516755473,
+        "rows_differing_if_unaligned_at_logged_step": 98,
+        "max_abs_diff_if_unaligned": 1970
+      }
+    },
+    "fixed/seed_1109": {
+      "screenshots_pixel_verified": 21,
+      "checkpoint_states_verified": 21,
+      "checkpoint_entropy_verified": 21,
+      "max_reserve_capacity_array_abs_diff": 0.0,
+      "max_remaining_capacity_abs_diff": 0.0,
+      "events_reconciled_with_resource_metrics": true,
+      "step_log_alignment": {
+        "population_column": "n_alive",
+        "rows_checked": 100,
+        "aligned_at_step_plus_1": true,
+        "aligned_mismatches": 0,
+        "aligned_total_energy_max_abs_diff": 0.0015199562549241818,
+        "rows_differing_if_unaligned_at_logged_step": 97,
+        "max_abs_diff_if_unaligned": 5697
+      }
+    },
+    "fixed/seed_1110": {
+      "screenshots_pixel_verified": 21,
+      "checkpoint_states_verified": 21,
+      "checkpoint_entropy_verified": 21,
+      "max_reserve_capacity_array_abs_diff": 0.0,
+      "max_remaining_capacity_abs_diff": 0.0,
+      "events_reconciled_with_resource_metrics": true,
+      "step_log_alignment": {
+        "population_column": "n_alive",
+        "rows_checked": 100,
+        "aligned_at_step_plus_1": true,
+        "aligned_mismatches": 0,
+        "aligned_total_energy_max_abs_diff": 0.0011798302075476386,
+        "rows_differing_if_unaligned_at_logged_step": 98,
+        "max_abs_diff_if_unaligned": 1526
+      }
+    },
+    "faster/seed_1106": {
+      "screenshots_pixel_verified": 21,
+      "checkpoint_states_verified": 21,
+      "checkpoint_entropy_verified": 21,
+      "max_reserve_capacity_array_abs_diff": 0.0,
+      "max_remaining_capacity_abs_diff": 0.0,
+      "events_reconciled_with_resource_metrics": true,
+      "step_log_alignment": {
+        "population_column": "n_alive",
+        "rows_checked": 100,
+        "aligned_at_step_plus_1": true,
+        "aligned_mismatches": 0,
+        "aligned_total_energy_max_abs_diff": 0.001029150138492696,
+        "rows_differing_if_unaligned_at_logged_step": 99,
+        "max_abs_diff_if_unaligned": 2964
+      }
+    },
+    "faster/seed_1107": {
+      "screenshots_pixel_verified": 21,
+      "checkpoint_states_verified": 21,
+      "checkpoint_entropy_verified": 21,
+      "max_reserve_capacity_array_abs_diff": 0.0,
+      "max_remaining_capacity_abs_diff": 0.0,
+      "events_reconciled_with_resource_metrics": true,
+      "step_log_alignment": {
+        "population_column": "n_alive",
+        "rows_checked": 100,
+        "aligned_at_step_plus_1": true,
+        "aligned_mismatches": 0,
+        "aligned_total_energy_max_abs_diff": 0.0004682986364059616,
+        "rows_differing_if_unaligned_at_logged_step": 92,
+        "max_abs_diff_if_unaligned": 3132
+      }
+    },
+    "faster/seed_1108": {
+      "screenshots_pixel_verified": 21,
+      "checkpoint_states_verified": 21,
+      "checkpoint_entropy_verified": 21,
+      "max_reserve_capacity_array_abs_diff": 0.0,
+      "max_remaining_capacity_abs_diff": 0.0,
+      "events_reconciled_with_resource_metrics": true,
+      "step_log_alignment": {
+        "population_column": "n_alive",
+        "rows_checked": 100,
+        "aligned_at_step_plus_1": true,
+        "aligned_mismatches": 0,
+        "aligned_total_energy_max_abs_diff": 0.0008466264516755473,
+        "rows_differing_if_unaligned_at_logged_step": 96,
+        "max_abs_diff_if_unaligned": 1970
+      }
+    },
+    "faster/seed_1109": {
+      "screenshots_pixel_verified": 21,
+      "checkpoint_states_verified": 21,
+      "checkpoint_entropy_verified": 21,
+      "max_reserve_capacity_array_abs_diff": 0.0,
+      "max_remaining_capacity_abs_diff": 0.0,
+      "events_reconciled_with_resource_metrics": true,
+      "step_log_alignment": {
+        "population_column": "n_alive",
+        "rows_checked": 100,
+        "aligned_at_step_plus_1": true,
+        "aligned_mismatches": 0,
+        "aligned_total_energy_max_abs_diff": 0.0015199562549241818,
+        "rows_differing_if_unaligned_at_logged_step": 98,
+        "max_abs_diff_if_unaligned": 5697
+      }
+    },
+    "faster/seed_1110": {
+      "screenshots_pixel_verified": 21,
+      "checkpoint_states_verified": 21,
+      "checkpoint_entropy_verified": 21,
+      "max_reserve_capacity_array_abs_diff": 0.0,
+      "max_remaining_capacity_abs_diff": 0.0,
+      "events_reconciled_with_resource_metrics": true,
+      "step_log_alignment": {
+        "population_column": "n_alive",
+        "rows_checked": 100,
+        "aligned_at_step_plus_1": true,
+        "aligned_mismatches": 0,
+        "aligned_total_energy_max_abs_diff": 0.0011798302075476386,
+        "rows_differing_if_unaligned_at_logged_step": 100,
+        "max_abs_diff_if_unaligned": 1526
+      }
+    }
+  },
+  "per_seed": {
+    "1106": {
+      "completed_conditions": [
+        "fixed",
+        "faster"
+      ],
+      "initial_state_bitwise_equal": true,
+      "initial_resource_bitwise_equal": true,
+      "pre_shift_checks": {
+        "faster_vs_fixed_at_100": {
+          "update": 100,
+          "state_bitwise_equal": true,
+          "resource_bitwise_equal": true
+        }
+      }
+    },
+    "1107": {
+      "completed_conditions": [
+        "fixed",
+        "faster"
+      ],
+      "initial_state_bitwise_equal": true,
+      "initial_resource_bitwise_equal": true,
+      "pre_shift_checks": {
+        "faster_vs_fixed_at_100": {
+          "update": 100,
+          "state_bitwise_equal": true,
+          "resource_bitwise_equal": true
+        }
+      }
+    },
+    "1108": {
+      "completed_conditions": [
+        "fixed",
+        "faster"
+      ],
+      "initial_state_bitwise_equal": true,
+      "initial_resource_bitwise_equal": true,
+      "pre_shift_checks": {
+        "faster_vs_fixed_at_100": {
+          "update": 100,
+          "state_bitwise_equal": true,
+          "resource_bitwise_equal": true
+        }
+      }
+    },
+    "1109": {
+      "completed_conditions": [
+        "fixed",
+        "faster"
+      ],
+      "initial_state_bitwise_equal": true,
+      "initial_resource_bitwise_equal": true,
+      "pre_shift_checks": {
+        "faster_vs_fixed_at_100": {
+          "update": 100,
+          "state_bitwise_equal": true,
+          "resource_bitwise_equal": true
+        }
+      }
+    },
+    "1110": {
+      "completed_conditions": [
+        "fixed",
+        "faster"
+      ],
+      "initial_state_bitwise_equal": true,
+      "initial_resource_bitwise_equal": true,
+      "pre_shift_checks": {
+        "faster_vs_fixed_at_100": {
+          "update": 100,
+          "state_bitwise_equal": true,
+          "resource_bitwise_equal": true
+        }
+      }
+    }
+  }
+}

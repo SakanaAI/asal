@@ -1,0 +1,151 @@
+{
+  "status": "passed",
+  "no_new_simulations": true,
+  "frame_variant_and_aggregate_checks": {
+    "clip": {
+      "unique_frame_variant_rows": 4200,
+      "run_variant_summaries_verified": 210,
+      "repeat_controls": 210,
+      "repeat_max_abs_difference": 0,
+      "model_seconds": 193.78180230800012,
+      "peak_rss_kib": 4189392
+    },
+    "siglip": {
+      "unique_frame_variant_rows": 4200,
+      "run_variant_summaries_verified": 210,
+      "repeat_controls": 210,
+      "repeat_max_abs_difference": 0,
+      "model_seconds": 1547.1890409330001,
+      "peak_rss_kib": 1751436
+    }
+  },
+  "mapping_groups_verified": 10,
+  "all_mappings_deterministic_bijections": true,
+  "numerical_near_tie_and_reversal_fixtures": 3,
+  "frozen_scoring_source_and_protocol_hashes_match": true,
+  "historical_tree_checks": {
+    "historical_trees_unchanged": true,
+    "trees_after": {
+      "exploratory": {
+        "sha256": "d2e4fac1d3f01da3fd2c8aba5c75fd0aefcc889030aba24ef0310a0fdc5f1bc4",
+        "files": 2736,
+        "bytes": 4792717950
+      },
+      "confirmation": {
+        "sha256": "23e2c54a82de444ff8336eda9ab7bf2beb1306b0ba6803d1f50085c6a8090e49",
+        "files": 1376,
+        "bytes": 2394888261
+      },
+      "followup": {
+        "sha256": "274fa14085816b2f8da3e44a566f268f79aa149bc4343a30bd6e69a228325832",
+        "files": 1401,
+        "bytes": 2395749206
+      }
+    },
+    "frozen_scoring_sources_unchanged": true
+  },
+  "regression": {
+    "passed": 23,
+    "new_rendering_tests": 6,
+    "existing_tests": 17,
+    "simulation_launching_tests_excluded": true,
+    "logs_sha256": {
+      ".cache/rendering-sensitivity/regressions.log": "38e2877e81184c58239144b85308c5e111c7e15c220b156f7fce3de44ff22000",
+      ".cache/rendering-sensitivity/clip_regressions.log": "07e224ba64501cc4e3992da026b08eee526d160d451749f947e4928922f2921c"
+    },
+    "source_sha256": "2ae32273e9633068bf91b0edff9ae4deda2b590f877f38422441f6d8e92b2ecb"
+  },
+  "commands": {
+    "score": "env -u DISPLAY -u WAYLAND_DISPLAY PYTHONDONTWRITEBYTECODE=1 MPLCONFIGDIR=.cache/matplotlib MPLBACKEND=Agg OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 .venv/bin/python -u scripts/score_rendering_sensitivity.py run --output-dir results/week14/rendering_sensitivity",
+    "analyze": "env PYTHONDONTWRITEBYTECODE=1 MPLCONFIGDIR=.cache/matplotlib MPLBACKEND=Agg .venv/bin/python scripts/analyze_rendering_sensitivity.py --output-dir results/week14/rendering_sensitivity",
+    "rendering_and_existing_regressions": "env PYTHONPATH=tests PYTHONDONTWRITEBYTECODE=1 MPLCONFIGDIR=.cache/matplotlib MPLBACKEND=Agg OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 .venv/bin/python -m unittest test_rendering_sensitivity test_food_presentation test_food_movement test_food_movement_followup.FollowupTests.test_correlations_and_sign_counts test_food_movement_followup.FollowupTests.test_rank_agreements_keeps_clip_and_siglip_separate test_food_movement_followup.FollowupTests.test_tree_digest_detects_any_modification -v",
+    "clip_regressions": "env PYTHONPATH=tests PYTHONDONTWRITEBYTECODE=1 MPLCONFIGDIR=.cache/matplotlib MPLBACKEND=Agg HF_HOME=../coralai-atlas-validation/.cache/atlas-hf JAX_PLATFORMS=cpu OMP_NUM_THREADS=1 ../coralai-atlas-validation/.venv/bin/python -m unittest test_clip_devices -v"
+  },
+  "storage": {
+    "available_before_bytes": 4078153728,
+    "available_after_bytes": 4064514048,
+    "new_models_or_dependencies": false
+  },
+  "artifacts": {
+    "clip_execution.json": {
+      "sha256": "808970dcbc110efa2e62bc34906b6b56815c5675bcf8ec9fbfb18d1f8af91ae8",
+      "bytes": 2646
+    },
+    "clip_per_frame.csv": {
+      "sha256": "2c7b5b21d70cc39e5b69e2d5165b49bbe96957e9d97c8e304d757fbbe3bd67c1",
+      "bytes": 850448
+    },
+    "clip_repeat_controls.csv": {
+      "sha256": "ecca06cfa5d9f018aefbc97ff1dc8446005ab74378af8d55c29aa38b20b30cc0",
+      "bytes": 18865
+    },
+    "condition_rank_changes.csv": {
+      "sha256": "18591814a5ce48b04bfd5b6b866469e0f6fa221b7119848a6db5d97e2e213723",
+      "bytes": 58499
+    },
+    "condition_rankings.csv": {
+      "sha256": "6ddee610683aa39e4af19268c09e7316a6141237b0162e03713dfefff91a37d7",
+      "bytes": 5410
+    },
+    "faster_fixed_pairs.csv": {
+      "sha256": "a3539d63808fa9a2a5773cf121d5ea0620e53646641babb05f7f9469f8c5f10a",
+      "bytes": 29343
+    },
+    "frames.json": {
+      "sha256": "d3674e994fef389de41d9bb7aa1ca14920563905b30fb5a19c477b4482ecc2a6",
+      "bytes": 854279
+    },
+    "mappings.json": {
+      "sha256": "ac35d0ef313c6a9a10f28207e366ff54fe8681e27517e97365271381b9701d81",
+      "bytes": 36768
+    },
+    "per_run.csv": {
+      "sha256": "823842e551e219c6826120abc475e8840144201eaf78c714726b40ad8b092c0f",
+      "bytes": 75365
+    },
+    "per_seed_mapping.csv": {
+      "sha256": "d1d8231a0cbb7af18e6374093d78cce83f8f5fde9364b8934f5700b5284be16e",
+      "bytes": 10239
+    },
+    "preflight.json": {
+      "sha256": "532593919dde34dc8482707b62ea5bac2ad8d21b27cb475cf95c54d808294219",
+      "bytes": 642
+    },
+    "protocol.json": {
+      "sha256": "3a6d17f3625b40729cec3e028e695e86c952a020a662ad6691bcf03872a2f710",
+      "bytes": 10826
+    },
+    "render_validation.json": {
+      "sha256": "0fee64d562bd3d526ff0bab12b0fc6f0995a3a3dc7ccbb125df730016c8f2d92",
+      "bytes": 309
+    },
+    "report.md": {
+      "sha256": "0fee07cfaf73fe3dd8f06aad937f8d57cc546d18f56d8094d21e1b4133c624e4",
+      "bytes": 9041
+    },
+    "representative_gallery.png": {
+      "sha256": "a96f52cb22d8e1b5596456e306b63e9edf02cd8d48872546efce477acb953fff",
+      "bytes": 5462480
+    },
+    "sensitivity.png": {
+      "sha256": "0e3739ea10df2fb0dadc4e59dc9aaebee44dc8de955bd42ddabaa3a41ce46057",
+      "bytes": 434100
+    },
+    "siglip_execution.json": {
+      "sha256": "3a43e75a206bd5f5273c61970f41985d1f52ee783764bb19a33611747ca62fe7",
+      "bytes": 2588
+    },
+    "siglip_per_frame.csv": {
+      "sha256": "a1e88722265d891d3bac031daa7b1e6f4ee05331a94ac0268c46c7a44324a2e0",
+      "bytes": 761310
+    },
+    "siglip_repeat_controls.csv": {
+      "sha256": "a7d6c6a5ea01d32b659392c7eaf29f3aef512b1c599f0d2f5328ee0e6aa123e4",
+      "bytes": 18777
+    },
+    "summary.json": {
+      "sha256": "dcde016efc6c442a5978c49be57aa7882826ef572d317ecff84ba13fb757914a",
+      "bytes": 31678
+    }
+  }
+}

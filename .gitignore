@@ -193,3 +193,9 @@ results/week12/**/before/
 results/week12/**/paired_frames/
 results/week12/**/gui_views/
 results/week12/**/small_pilot_gui_views/
+
+# Raw week-14 batch simulation directories (checkpoints, frame_states, screenshots, logs) stay local.
+results/week14/**/runs/
+results/week14/**/failed_attempts/
+results/week14_smoke/
+results/week14_benchmark/

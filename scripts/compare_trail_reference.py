@@ -21,6 +21,7 @@ import torch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from scripts.evaluate_survival import measure_state, read_json, save_json, sha256, write_csv
+from scripts.coralai_rendering import rotation_values, rgb_image, render_genome_rgb
 
 RUNNER = ROOT / "external/coralai/experiments/coral_dev/headless_coral.py"
 ORIGINAL = "85e5fc64cecd745b89b8fc2cd8721c77e541d7ae"
@@ -53,27 +54,13 @@ def load_resource(run, update):
 
 
 def gui_values(state):
-    """GUI defaults: E/I/rotation, max per channel + 1e-8, x/y -> row/column.
-
-    This exports logical state coordinates without the interactive window/UI.
-    It uses the headless completed-update phase, not run.py's pre-radiation phase.
-    """
-    cells = state.detach().cpu().numpy()[0]
-    return np.stack([cells[k] / (cells[k].max() + np.float32(1e-8)) for k in (0, 1, 12)], axis=-1).transpose(1, 0, 2)
-
-
-def rgb_image(values):
-    return Image.fromarray(np.clip(values * 255, 0, 255).astype(np.uint8))
+    """Compatibility name for historical E/I/rotation values, without window/UI."""
+    return rotation_values(state)
 
 
 def headless_image(state):
-    cells = state.numpy()[0]
-    channels = []
-    for index in (0, 1, 13):
-        values = cells[index]
-        low, high = values.min(), values.max()
-        channels.append((values - low) / (high - low) if high > low else np.zeros_like(values))
-    return rgb_image(np.stack(channels, axis=-1).transpose(1, 0, 2))
+    """Compatibility name for the distinct E/I/genome screenshot renderer."""
+    return render_genome_rgb(state)
 
 
 def occupancy_image(state):

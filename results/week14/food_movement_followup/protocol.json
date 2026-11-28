@@ -1,0 +1,142 @@
+{
+  "frozen_at_utc": "2026-11-27T22:39:57.355836+00:00",
+  "purpose": "Focused supporting follow-up; no project-completion claim.",
+  "original_batch": "results/week14/food_movement_batch",
+  "confirmation_output": "results/week14/food_movement_followup/confirmation",
+  "seeds": [
+    1106,
+    1107,
+    1108,
+    1109,
+    1110
+  ],
+  "conditions": [
+    "fixed",
+    "faster"
+  ],
+  "resolved_parameters": {
+    "steps": 1000,
+    "shape": 400,
+    "capture_interval": 50,
+    "checkpoint_interval": 50,
+    "max_screenshots": 21
+  },
+  "primary_outcome": {
+    "name": "final occupied-cell difference",
+    "contrast": "faster minus fixed",
+    "completed_update": 1000,
+    "unit": "cells",
+    "summary": "arithmetic mean of five matched-seed differences; show all seed pairs and positive/negative/zero counts"
+  },
+  "secondary_outcomes": {
+    "time_averaged_occupancy": "arithmetic mean of occupied cells at completed updates 1..1000, then faster minus fixed per seed",
+    "same_mask_food_overlap": "both occupied masks evaluated in the faster condition food mask at the same update; endpoint at1000 and snapshot mean at0,50..1000",
+    "genome_shannon_entropy": "bits over living cells (genome>=0), endpoint and sampled trajectory; faster minus fixed"
+  },
+  "vision": {
+    "source_evidence": [
+      "results/week9/supervised_coralai_20261022/seed_comparison/search_settings.json",
+      "results/week9/supervised_coralai_20261022/seed_comparison/scorer.json",
+      "results/week10/model_validation/siglip_model.json",
+      "scripts/score_food_movement_batch_vision.py"
+    ],
+    "prompt": "branching colonies",
+    "prompt_template": null,
+    "view": "rgb",
+    "completed_updates": [
+      50,
+      100,
+      150,
+      200,
+      250,
+      300,
+      350,
+      400,
+      450,
+      500,
+      550,
+      600,
+      650,
+      700,
+      750,
+      800,
+      850,
+      900,
+      950,
+      1000
+    ],
+    "frames": 400,
+    "models": {
+      "clip": {
+        "identity": "openai/clip-vit-base-patch32",
+        "revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+        "weights_sha256": "2a2994d89bebd77abba5a554789dd9152a7e25467b79d88f6bd237d2dec5051c",
+        "preprocessing": "RGB, 224x224 LANCZOS, float32 /255; existing CLIP normalization",
+        "score": "negative ASAL target loss; normalized image/text cosine; higher is better"
+      },
+      "siglip": {
+        "identity": "google/siglip-base-patch16-224",
+        "revision": "7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed",
+        "file_sha256": {
+          "config.json": "cd85b3d28829722820bcb89a2cfbb4160e55fd359249a3044da724166a8d9688",
+          "tokenizer_config.json": "d6423dae508cc3a129d22ea443841c111832a1a73125b8f25ea8736951698bcb",
+          "preprocessor_config.json": "d11ccb80f15d358a11bdb070e92e2d889005874b7db15823d5f10d9b2533b14a",
+          "special_tokens_map.json": "2b6a1ff67a27e0df9ac0c7d93250fc0d87431c7b366b3d5669217104f9088a26",
+          "tokenizer.json": "c6e405cb7c670d56636a9402c81023a55bc6c3c53d89cf02b92f5c5005bfe920",
+          "spiece.model": "1e5036bed065526c3c212dfbe288752391797c4bb1a284aa18c9a0b23fcaf8ec",
+          "model.safetensors": "2c63cb7d1f2e95ba501893cbb8faeb4ea9a3af295498d35097126228659c2af8"
+        },
+        "image_processor": {
+          "_processor_class": "SiglipProcessor",
+          "image_processor_type": "SiglipImageProcessor",
+          "do_resize": true,
+          "size": {
+            "height": 224,
+            "width": 224
+          },
+          "resample": 3,
+          "do_rescale": true,
+          "rescale_factor": 0.00392156862745098,
+          "do_normalize": true,
+          "image_mean": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "image_std": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "do_convert_rgb": null
+        },
+        "text_padding": "max_length",
+        "text_max_length": 64,
+        "score": "outputs.logits_per_image[:, 0]; learned-scale cosine plus learned bias; higher is better",
+        "attention": "eager",
+        "dtype": "float32",
+        "sigmoid_applied": false
+      }
+    },
+    "rendering": "existing compare_trail_reference gui_values/rgb_image; RGB 224x224 LANCZOS, without mask overlays",
+    "aggregation": "mean20 scores per run and endpoint score; within-run temporal correlations descriptive only; matched-seed comparisons of run summaries; no independent-frame inference; CLIP/SigLIP separate units",
+    "comparison_outcomes": [
+      "occupied cells",
+      "occupied_inside_source",
+      "genome_shannon_bits"
+    ],
+    "tuning": "Prompt, model revisions, preprocessing, view and sampled updates fixed before scoring; no result-dependent tuning."
+  },
+  "serial_environment": {
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "TI_CPU_MAX_NUM_THREADS": "1",
+    "MPLCONFIGDIR": "/home/sparky/Documents/School/CS 4880/coralai-food-movement-batch/.cache/matplotlib",
+    "TI_OFFLINE_CACHE_FILE_PATH": "/home/sparky/Documents/School/CS 4880/coralai-food-movement-batch/.cache/taichi-food-batch"
+  },
+  "original_revision": "a70cfe6ccf6b46754b8bcd4978653d656da10550",
+  "limitations": [
+    "CPU atomic ordering may prevent pre-shift bitwise equality; measure rather than assume.",
+    "Occupancy and genome entropy do not establish locomotion, adaptation or behavioral diversity."
+  ]
+}

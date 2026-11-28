@@ -1,0 +1,51 @@
+{
+  "experiment": "coralai_food_movement_batch",
+  "simulator": "external/coralai/experiments/coral_dev/headless_coral.py",
+  "reference_configs": [
+    "configs/food_movement_comparison/fixed.json",
+    "configs/food_movement_comparison/slower.json",
+    "configs/food_movement_comparison/faster.json",
+    "configs/food_direction_change/reverses.json"
+  ],
+  "seeds": [1101, 1102, 1103, 1104, 1105],
+  "steps": 1000,
+  "shape": 400,
+  "capture_interval": 50,
+  "checkpoint_interval": 50,
+  "conditions": [
+    {
+      "name": "fixed",
+      "label": "Fixed food",
+      "config": "configs/food_movement_batch/fixed.json"
+    },
+    {
+      "name": "slower",
+      "label": "Slowly moving food",
+      "config": "configs/food_movement_batch/slower.json"
+    },
+    {
+      "name": "faster",
+      "label": "Faster moving food",
+      "config": "configs/food_movement_batch/faster.json"
+    },
+    {
+      "name": "slower_reverses",
+      "label": "Slowly moving + reversal",
+      "config": "configs/food_movement_batch/slower_reverses.json"
+    }
+  ],
+  "entropy": {
+    "method": "scripts/score_entropy.py",
+    "bin_width": 1.0,
+    "genome_channel": 13,
+    "genome_scope": "living cells only (genome >= 0)",
+    "energy_channel": 0,
+    "infra_channel": 1,
+    "resource_scope": "all grid cells, fixed-width bins floor(value / bin_width)"
+  },
+  "notes": [
+    "All four conditions share identical grid shape, initial food distribution, controller NEAT config, and physics parameters for each matched seed.",
+    "slower_reverses reuses Week 13 slower speed (shift_interval=250, shift_cells=2) and Week 13 reversal timing (reverse_after_update=500): moves +2 at 250 and 500, then -2 at 750 and 1000.",
+    "Seeds are treated as matched experimental settings; CPU atomic ordering is checked rather than assumed bitwise deterministic."
+  ]
+}

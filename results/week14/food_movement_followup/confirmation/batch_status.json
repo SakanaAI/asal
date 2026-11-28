@@ -1,0 +1,167 @@
+{
+  "updated_at_utc": "2026-11-27T23:19:55+00:00",
+  "total_planned": 10,
+  "completed_count": 10,
+  "failed_count": 0,
+  "incomplete_count": 0,
+  "remaining_count": 0,
+  "completed": [
+    "fixed/seed_1106",
+    "fixed/seed_1107",
+    "fixed/seed_1108",
+    "fixed/seed_1109",
+    "fixed/seed_1110",
+    "faster/seed_1106",
+    "faster/seed_1107",
+    "faster/seed_1108",
+    "faster/seed_1109",
+    "faster/seed_1110"
+  ],
+  "failed": [],
+  "incomplete": [],
+  "remaining": [],
+  "mean_completed_seconds": 94.21953871480036,
+  "estimated_remaining_seconds": 0.0,
+  "runs": [
+    {
+      "run_id": "fixed/seed_1106",
+      "condition": "fixed",
+      "seed": 1106,
+      "status": "completed",
+      "verification": {
+        "completed_steps": 1000,
+        "elapsed_seconds": 80.28031500200086,
+        "captures": 21,
+        "checkpoints": 21
+      },
+      "prior_error": null,
+      "attempts": 1
+    },
+    {
+      "run_id": "fixed/seed_1107",
+      "condition": "fixed",
+      "seed": 1107,
+      "status": "completed",
+      "verification": {
+        "completed_steps": 1000,
+        "elapsed_seconds": 97.25029815199923,
+        "captures": 21,
+        "checkpoints": 21
+      },
+      "prior_error": null,
+      "attempts": 1
+    },
+    {
+      "run_id": "fixed/seed_1108",
+      "condition": "fixed",
+      "seed": 1108,
+      "status": "completed",
+      "verification": {
+        "completed_steps": 1000,
+        "elapsed_seconds": 89.50667257100031,
+        "captures": 21,
+        "checkpoints": 21
+      },
+      "prior_error": null,
+      "attempts": 1
+    },
+    {
+      "run_id": "fixed/seed_1109",
+      "condition": "fixed",
+      "seed": 1109,
+      "status": "completed",
+      "verification": {
+        "completed_steps": 1000,
+        "elapsed_seconds": 90.33331352999994,
+        "captures": 21,
+        "checkpoints": 21
+      },
+      "prior_error": null,
+      "attempts": 1
+    },
+    {
+      "run_id": "fixed/seed_1110",
+      "condition": "fixed",
+      "seed": 1110,
+      "status": "completed",
+      "verification": {
+        "completed_steps": 1000,
+        "elapsed_seconds": 112.22245738299898,
+        "captures": 21,
+        "checkpoints": 21
+      },
+      "prior_error": null,
+      "attempts": 1
+    },
+    {
+      "run_id": "faster/seed_1106",
+      "condition": "faster",
+      "seed": 1106,
+      "status": "completed",
+      "verification": {
+        "completed_steps": 1000,
+        "elapsed_seconds": 78.99172542399901,
+        "captures": 21,
+        "checkpoints": 21
+      },
+      "prior_error": null,
+      "attempts": 1
+    },
+    {
+      "run_id": "faster/seed_1107",
+      "condition": "faster",
+      "seed": 1107,
+      "status": "completed",
+      "verification": {
+        "completed_steps": 1000,
+        "elapsed_seconds": 96.59363051500077,
+        "captures": 21,
+        "checkpoints": 21
+      },
+      "prior_error": null,
+      "attempts": 1
+    },
+    {
+      "run_id": "faster/seed_1108",
+      "condition": "faster",
+      "seed": 1108,
+      "status": "completed",
+      "verification": {
+        "completed_steps": 1000,
+        "elapsed_seconds": 93.6880570070025,
+        "captures": 21,
+        "checkpoints": 21
+      },
+      "prior_error": null,
+      "attempts": 1
+    },
+    {
+      "run_id": "faster/seed_1109",
+      "condition": "faster",
+      "seed": 1109,
+      "status": "completed",
+      "verification": {
+        "completed_steps": 1000,
+        "elapsed_seconds": 90.7838574180023,
+        "captures": 21,
+        "checkpoints": 21
+      },
+      "prior_error": null,
+      "attempts": 1
+    },
+    {
+      "run_id": "faster/seed_1110",
+      "condition": "faster",
+      "seed": 1110,
+      "status": "completed",
+      "verification": {
+        "completed_steps": 1000,
+        "elapsed_seconds": 112.54506014599974,
+        "captures": 21,
+        "checkpoints": 21
+      },
+      "prior_error": null,
+      "attempts": 1
+    }
+  ]
+}

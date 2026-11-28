@@ -1,0 +1,22 @@
+{
+  "free_bytes": 4078153728,
+  "estimated_additional_bytes_upper_bound": 40000000,
+  "new_dependencies_or_model_downloads": false,
+  "protected_trees_before": {
+    "exploratory": {
+      "sha256": "d2e4fac1d3f01da3fd2c8aba5c75fd0aefcc889030aba24ef0310a0fdc5f1bc4",
+      "files": 2736,
+      "bytes": 4792717950
+    },
+    "confirmation": {
+      "sha256": "23e2c54a82de444ff8336eda9ab7bf2beb1306b0ba6803d1f50085c6a8090e49",
+      "files": 1376,
+      "bytes": 2394888261
+    },
+    "followup": {
+      "sha256": "274fa14085816b2f8da3e44a566f268f79aa149bc4343a30bd6e69a228325832",
+      "files": 1401,
+      "bytes": 2395749206
+    }
+  }
+}

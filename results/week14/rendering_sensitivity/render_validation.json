@@ -1,0 +1,10 @@
+{
+  "frames": 600,
+  "baseline_screenshot_pixel_matches": 600,
+  "historical_scoring_png_hash_matches": 600,
+  "historical_mapping_invariance_checks": 3000,
+  "permutation_R_G_and_empty_pixel_checks": 3000,
+  "read_only_state_arrays": true,
+  "mapping_groups": 10,
+  "snapshot_union_includes_update0": true
+}
