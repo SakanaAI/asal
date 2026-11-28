@@ -1,0 +1,240 @@
+{
+  "frozen_at_utc": "2026-11-28T21:44:11.115818+00:00",
+  "prompt": "branching colonies",
+  "purpose": "Direct rendering intervention on fixed saved states; no new simulations.",
+  "variants": [
+    "historical_rotation",
+    "screenshot_baseline",
+    "permutation_0",
+    "permutation_1",
+    "permutation_2",
+    "permutation_3",
+    "permutation_4"
+  ],
+  "permutation_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "completed_updates": [
+    50,
+    100,
+    150,
+    200,
+    250,
+    300,
+    350,
+    400,
+    450,
+    500,
+    550,
+    600,
+    650,
+    700,
+    750,
+    800,
+    850,
+    900,
+    950,
+    1000
+  ],
+  "cohorts": {
+    "exploratory": "results/week14/food_movement_batch",
+    "confirmation": "results/week14/food_movement_followup/confirmation"
+  },
+  "renderer_finding": "Historical follow-up scores use channels 0/1/12 (energy/infra/rotation), max+1e-8 normalization. Raw screenshots use 0/1/13 (energy/infra/genome), independent min/max normalization. These are different baselines.",
+  "mapping": "For each cohort and simulation seed, sort the union of living genome IDs across every condition and all 21 saved snapshots including update0. PCG64 default_rng(permutation_seed).permutation(ids) assigns one bijection reused across that group. Negative IDs remain unchanged.",
+  "normalization": "Relabel only a copied genome display plane before original per-frame min/max normalization. This is a blue intensity channel, not a conventional categorical palette. A fixed ID mapping can change the per-frame extrema; displayed intensities need not be fixed across time. R/G and empty cells stay pixel-exact before resize. LANCZOS may spread blue differences into neighboring empty pixels in the 224px inference image.",
+  "historical_control": "Changing only genome display IDs leaves the actual historical rotation renderer pixel-identical; verify all 600 frames under all five mappings. Score its original input for comparison with saved scores, separately from the screenshot experiment.",
+  "models": {
+    "clip": {
+      "identity": "openai/clip-vit-base-patch32",
+      "revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+      "weights_sha256": "2a2994d89bebd77abba5a554789dd9152a7e25467b79d88f6bd237d2dec5051c",
+      "preprocessing": "RGB, 224x224 LANCZOS, float32 /255; existing CLIP normalization",
+      "score": "negative ASAL target loss; normalized image/text cosine; higher is better"
+    },
+    "siglip": {
+      "identity": "google/siglip-base-patch16-224",
+      "revision": "7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed",
+      "file_sha256": {
+        "config.json": "cd85b3d28829722820bcb89a2cfbb4160e55fd359249a3044da724166a8d9688",
+        "tokenizer_config.json": "d6423dae508cc3a129d22ea443841c111832a1a73125b8f25ea8736951698bcb",
+        "preprocessor_config.json": "d11ccb80f15d358a11bdb070e92e2d889005874b7db15823d5f10d9b2533b14a",
+        "special_tokens_map.json": "2b6a1ff67a27e0df9ac0c7d93250fc0d87431c7b366b3d5669217104f9088a26",
+        "tokenizer.json": "c6e405cb7c670d56636a9402c81023a55bc6c3c53d89cf02b92f5c5005bfe920",
+        "spiece.model": "1e5036bed065526c3c212dfbe288752391797c4bb1a284aa18c9a0b23fcaf8ec",
+        "model.safetensors": "2c63cb7d1f2e95ba501893cbb8faeb4ea9a3af295498d35097126228659c2af8"
+      },
+      "image_processor": {
+        "_processor_class": "SiglipProcessor",
+        "image_processor_type": "SiglipImageProcessor",
+        "do_resize": true,
+        "size": {
+          "height": 224,
+          "width": 224
+        },
+        "resample": 3,
+        "do_rescale": true,
+        "rescale_factor": 0.00392156862745098,
+        "do_normalize": true,
+        "image_mean": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "image_std": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "do_convert_rgb": null
+      },
+      "text_padding": "max_length",
+      "text_max_length": 64,
+      "score": "outputs.logits_per_image[:, 0]; learned-scale cosine plus learned bias; higher is better",
+      "attention": "eager",
+      "dtype": "float32",
+      "sigmoid_applied": false
+    }
+  },
+  "preprocessing": "existing compare_trail_reference gui_values/rgb_image; RGB 224x224 LANCZOS, without mask overlays",
+  "scoring": "Same prompt, CLIP -ASAL target loss (cosine); SigLIP raw logits, no sigmoid. CPU float32, highest CLIP matmul precision; SigLIP eager/use_fast=False/max_length64. RGB224 LANCZOS for both, then unchanged model normalization.",
+  "batch_sizes": {
+    "clip": 1,
+    "siglip": 7
+  },
+  "repeat_controls": "Repeat all seven unchanged images at completed_update50 in every run (30 batches/model).",
+  "analysis": "20 repeated observations/run; aggregate within run, then report runs, matched seed pairs and cohorts separately. Signed/absolute frame changes, run-mean changes, variability over five mappings. No independent-frame significance tests.",
+  "near_ties": {
+    "clip": 1e-06,
+    "siglip": 0.0001,
+    "rule": "Use max(frozen tolerance, 2*maximum unchanged-repeat difference). Numerical thresholds, not scientific significance cutoffs. Report reversal magnitudes."
+  },
+  "gallery_subset_selected_before_scoring": [
+    {
+      "cohort": "exploratory",
+      "seed": 1101,
+      "condition": "fixed",
+      "completed_update": 50
+    },
+    {
+      "cohort": "exploratory",
+      "seed": 1101,
+      "condition": "fixed",
+      "completed_update": 1000
+    },
+    {
+      "cohort": "exploratory",
+      "seed": 1101,
+      "condition": "faster",
+      "completed_update": 50
+    },
+    {
+      "cohort": "exploratory",
+      "seed": 1101,
+      "condition": "faster",
+      "completed_update": 1000
+    },
+    {
+      "cohort": "confirmation",
+      "seed": 1106,
+      "condition": "fixed",
+      "completed_update": 50
+    },
+    {
+      "cohort": "confirmation",
+      "seed": 1106,
+      "condition": "fixed",
+      "completed_update": 1000
+    },
+    {
+      "cohort": "confirmation",
+      "seed": 1106,
+      "condition": "faster",
+      "completed_update": 50
+    },
+    {
+      "cohort": "confirmation",
+      "seed": 1106,
+      "condition": "faster",
+      "completed_update": 1000
+    }
+  ],
+  "additional_extreme_examples": false,
+  "source_revision": "a70cfe6ccf6b46754b8bcd4978653d656da10550",
+  "source_sha256": {
+    "scripts/score_rendering_sensitivity.py": "22fe53ca8b6bc41e92348981731ea6c6fc39f7369fb7097b2cf47de861fad8ec",
+    "scripts/compare_trail_reference.py": "f6d48c5139563fe6b512f00ed0281df7c7a23dc9a4ed00eaa4f0d3ba3b721fa0",
+    "scripts/score_food_movement_followup_vision.py": "2daeadc041f38ee3372e403cb4a19ae9c4c2f13c86d01aed48dedaa9e42e56cb",
+    "scripts/clip_scoring.py": "805c477e0fea1fac08c2736d9cca9ffc452982e6fe4e17d4cd2700ad7460f017",
+    "foundation_models/clip.py": "50fdd9067ef4059f164524981a3f21a7224737b8e40974c2b9fa842fff898b1c",
+    "asal_metrics.py": "75b7eaa9a751acf7e88c5902621937401ec28ab84199edf11fdb4db0514f5aa4",
+    "external/coralai/experiments/coral_dev/headless_coral.py": "7c3ceefce22206f3781fd6a10662588067230a34734145649c00a875385f1bd6"
+  },
+  "execution_models": {
+    "clip": {
+      "model": "openai/clip-vit-base-patch32",
+      "revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+      "snapshot": "/home/sparky/Documents/School/CS 4880/coralai-atlas-validation/.cache/atlas-hf/hub/models--openai--clip-vit-base-patch32/snapshots/3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+      "weights_sha256": "2a2994d89bebd77abba5a554789dd9152a7e25467b79d88f6bd237d2dec5051c",
+      "prompt": "branching colonies",
+      "view": "rgb",
+      "preprocessing": "RGB, 224x224 LANCZOS, float32 /255; existing CLIP normalization",
+      "device": "TFRT_CPU_0",
+      "parameter_dtypes": [
+        "float32"
+      ],
+      "model_load_seconds": 6.183449463998841,
+      "repeat_max_abs_diff": 0.0,
+      "n_runs": 20,
+      "n_frames": 400,
+      "within_run_correlation_caveat": "Descriptive within-run associations across 20 correlated frames per simulation only; NOT independent replicates.",
+      "python": "/home/sparky/Documents/School/CS 4880/coralai-atlas-validation/.venv/bin/python",
+      "platform": "Linux-7.3.4-200.fc44.x86_64-x86_64-with-glibc2.43",
+      "file_sha256": {
+        "special_tokens_map.json": "f8c0d6c39aee3f8431078ef6646567b0aba7f2246e9c54b8b99d55c22b707cbf",
+        "tokenizer_config.json": "34b7336e4bee12e0a9730eaf5189f582ef3c3eea5027f65730e5717256755aad",
+        "preprocessor_config.json": "910e70b3956ac9879ebc90b22fb3bc8a75b6a0677814500101a4c072bd7857bd",
+        "config.json": "b575ef3c36f2a057fa19e221650105052d61cc9c1a972ec15019c6261ec98770",
+        "vocab.json": "5047b556ce86ccaf6aa22b3ffccfc52d391ea4accdab9c2f2407da5b742d4363",
+        "merges.txt": "f526393189112391ce6f9795d4695f704121ce452c3aad1f5335cc41337eba85",
+        "tokenizer.json": "b556ac8c99757ffb677208af34bc8c6721572114111a6e0aaf5fa69ff0b8d842",
+        "flax_model.msgpack": "2a2994d89bebd77abba5a554789dd9152a7e25467b79d88f6bd237d2dec5051c"
+      }
+    },
+    "siglip": {
+      "model": "google/siglip-base-patch16-224",
+      "revision": "7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed",
+      "snapshot": "/home/sparky/Documents/School/CS 4880/coralai-food-movement-batch/.cache/hf-siglip/hub/models--google--siglip-base-patch16-224/snapshots/7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed",
+      "file_sha256": {
+        "config.json": "cd85b3d28829722820bcb89a2cfbb4160e55fd359249a3044da724166a8d9688",
+        "tokenizer_config.json": "d6423dae508cc3a129d22ea443841c111832a1a73125b8f25ea8736951698bcb",
+        "preprocessor_config.json": "d11ccb80f15d358a11bdb070e92e2d889005874b7db15823d5f10d9b2533b14a",
+        "special_tokens_map.json": "2b6a1ff67a27e0df9ac0c7d93250fc0d87431c7b366b3d5669217104f9088a26",
+        "tokenizer.json": "c6e405cb7c670d56636a9402c81023a55bc6c3c53d89cf02b92f5c5005bfe920",
+        "spiece.model": "1e5036bed065526c3c212dfbe288752391797c4bb1a284aa18c9a0b23fcaf8ec",
+        "model.safetensors": "2c63cb7d1f2e95ba501893cbb8faeb4ea9a3af295498d35097126228659c2af8"
+      },
+      "prompt": "branching colonies",
+      "view": "rgb",
+      "processor_class": "SiglipProcessor",
+      "text_padding": "max_length",
+      "text_max_length": 64,
+      "attention": "eager",
+      "dtype": "float32",
+      "sigmoid_applied": false,
+      "batch_size": 10,
+      "model_load_seconds": 0.7911714609999763,
+      "repeat_max_abs_logit_diff": 0.0,
+      "single_vs_batch_abs_logit_diff": 0.0,
+      "n_runs": 20,
+      "n_frames": 400,
+      "within_run_correlation_caveat": "Descriptive within-run associations across 20 correlated frames per simulation only; NOT independent replicates.",
+      "python": "/home/sparky/Documents/School/CS 4880/coralai-food-movement-batch/.cache/venv-siglip/bin/python",
+      "platform": "Linux-7.3.4-200.fc44.x86_64-x86_64-with-glibc2.43"
+    }
+  }
+}

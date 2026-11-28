@@ -140,7 +140,10 @@ def scalar_channel(substrate, name):
 
 
 def make_frame(substrate):
-    """Match the normal visualizer's state view: energy / infra / genome."""
+    """Genome screenshot: per-channel min/max E/I/genome, x/y transposed.
+
+    Historical image scoring instead uses E/I/rotation with max+epsilon scaling.
+    """
     image = np.zeros((substrate.h, substrate.w, 3), dtype=np.float32)
     for color, name in enumerate(("energy", "infra", "genome")):
         channel = scalar_channel(substrate, name)

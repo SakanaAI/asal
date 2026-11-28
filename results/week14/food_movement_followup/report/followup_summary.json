@@ -1,0 +1,1653 @@
+{
+  "original_tree_verified_untouched": {
+    "sha256": "d2e4fac1d3f01da3fd2c8aba5c75fd0aefcc889030aba24ef0310a0fdc5f1bc4",
+    "files": 2736,
+    "bytes": 4792717950
+  },
+  "protocol": {
+    "frozen_at_utc": "2026-11-27T22:39:57.355836+00:00",
+    "purpose": "Focused supporting follow-up; no project-completion claim.",
+    "original_batch": "results/week14/food_movement_batch",
+    "confirmation_output": "results/week14/food_movement_followup/confirmation",
+    "seeds": [
+      1106,
+      1107,
+      1108,
+      1109,
+      1110
+    ],
+    "conditions": [
+      "fixed",
+      "faster"
+    ],
+    "resolved_parameters": {
+      "steps": 1000,
+      "shape": 400,
+      "capture_interval": 50,
+      "checkpoint_interval": 50,
+      "max_screenshots": 21
+    },
+    "primary_outcome": {
+      "name": "final occupied-cell difference",
+      "contrast": "faster minus fixed",
+      "completed_update": 1000,
+      "unit": "cells",
+      "summary": "arithmetic mean of five matched-seed differences; show all seed pairs and positive/negative/zero counts"
+    },
+    "secondary_outcomes": {
+      "time_averaged_occupancy": "arithmetic mean of occupied cells at completed updates 1..1000, then faster minus fixed per seed",
+      "same_mask_food_overlap": "both occupied masks evaluated in the faster condition food mask at the same update; endpoint at1000 and snapshot mean at0,50..1000",
+      "genome_shannon_entropy": "bits over living cells (genome>=0), endpoint and sampled trajectory; faster minus fixed"
+    },
+    "vision": {
+      "source_evidence": [
+        "results/week9/supervised_coralai_20261022/seed_comparison/search_settings.json",
+        "results/week9/supervised_coralai_20261022/seed_comparison/scorer.json",
+        "results/week10/model_validation/siglip_model.json",
+        "scripts/score_food_movement_batch_vision.py"
+      ],
+      "prompt": "branching colonies",
+      "prompt_template": null,
+      "view": "rgb",
+      "completed_updates": [
+        50,
+        100,
+        150,
+        200,
+        250,
+        300,
+        350,
+        400,
+        450,
+        500,
+        550,
+        600,
+        650,
+        700,
+        750,
+        800,
+        850,
+        900,
+        950,
+        1000
+      ],
+      "frames": 400,
+      "models": {
+        "clip": {
+          "identity": "openai/clip-vit-base-patch32",
+          "revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+          "weights_sha256": "2a2994d89bebd77abba5a554789dd9152a7e25467b79d88f6bd237d2dec5051c",
+          "preprocessing": "RGB, 224x224 LANCZOS, float32 /255; existing CLIP normalization",
+          "score": "negative ASAL target loss; normalized image/text cosine; higher is better"
+        },
+        "siglip": {
+          "identity": "google/siglip-base-patch16-224",
+          "revision": "7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed",
+          "file_sha256": {
+            "config.json": "cd85b3d28829722820bcb89a2cfbb4160e55fd359249a3044da724166a8d9688",
+            "tokenizer_config.json": "d6423dae508cc3a129d22ea443841c111832a1a73125b8f25ea8736951698bcb",
+            "preprocessor_config.json": "d11ccb80f15d358a11bdb070e92e2d889005874b7db15823d5f10d9b2533b14a",
+            "special_tokens_map.json": "2b6a1ff67a27e0df9ac0c7d93250fc0d87431c7b366b3d5669217104f9088a26",
+            "tokenizer.json": "c6e405cb7c670d56636a9402c81023a55bc6c3c53d89cf02b92f5c5005bfe920",
+            "spiece.model": "1e5036bed065526c3c212dfbe288752391797c4bb1a284aa18c9a0b23fcaf8ec",
+            "model.safetensors": "2c63cb7d1f2e95ba501893cbb8faeb4ea9a3af295498d35097126228659c2af8"
+          },
+          "image_processor": {
+            "_processor_class": "SiglipProcessor",
+            "image_processor_type": "SiglipImageProcessor",
+            "do_resize": true,
+            "size": {
+              "height": 224,
+              "width": 224
+            },
+            "resample": 3,
+            "do_rescale": true,
+            "rescale_factor": 0.00392156862745098,
+            "do_normalize": true,
+            "image_mean": [
+              0.5,
+              0.5,
+              0.5
+            ],
+            "image_std": [
+              0.5,
+              0.5,
+              0.5
+            ],
+            "do_convert_rgb": null
+          },
+          "text_padding": "max_length",
+          "text_max_length": 64,
+          "score": "outputs.logits_per_image[:, 0]; learned-scale cosine plus learned bias; higher is better",
+          "attention": "eager",
+          "dtype": "float32",
+          "sigmoid_applied": false
+        }
+      },
+      "rendering": "existing compare_trail_reference gui_values/rgb_image; RGB 224x224 LANCZOS, without mask overlays",
+      "aggregation": "mean20 scores per run and endpoint score; within-run temporal correlations descriptive only; matched-seed comparisons of run summaries; no independent-frame inference; CLIP/SigLIP separate units",
+      "comparison_outcomes": [
+        "occupied cells",
+        "occupied_inside_source",
+        "genome_shannon_bits"
+      ],
+      "tuning": "Prompt, model revisions, preprocessing, view and sampled updates fixed before scoring; no result-dependent tuning."
+    },
+    "serial_environment": {
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "TI_CPU_MAX_NUM_THREADS": "1",
+      "MPLCONFIGDIR": "/home/sparky/Documents/School/CS 4880/coralai-food-movement-batch/.cache/matplotlib",
+      "TI_OFFLINE_CACHE_FILE_PATH": "/home/sparky/Documents/School/CS 4880/coralai-food-movement-batch/.cache/taichi-food-batch"
+    },
+    "original_revision": "a70cfe6ccf6b46754b8bcd4978653d656da10550",
+    "limitations": [
+      "CPU atomic ordering may prevent pre-shift bitwise equality; measure rather than assume.",
+      "Occupancy and genome entropy do not establish locomotion, adaptation or behavioral diversity."
+    ]
+  },
+  "exploratory_faster_minus_fixed": {
+    "n_pairs": 5,
+    "occupied_diff_endpoint": {
+      "n": 5,
+      "mean": 1979.6,
+      "sd": 1234.731671254933,
+      "median": 1528.0,
+      "min": 573.0,
+      "max": 3721.0,
+      "signs": {
+        "positive": 5,
+        "negative": 0,
+        "zero": 0
+      }
+    },
+    "time_avg_occupied_1_1000_diff": {
+      "n": 5,
+      "mean": 623.0750000000005,
+      "sd": 416.258403310973,
+      "median": 639.5790000000015,
+      "min": 161.73199999999906,
+      "max": 1096.9240000000027,
+      "signs": {
+        "positive": 5,
+        "negative": 0,
+        "zero": 0
+      }
+    },
+    "same_mask_inside_diff_endpoint": {
+      "n": 5,
+      "mean": 1179.0,
+      "sd": 864.5383160970947,
+      "median": 973.0,
+      "min": 244.0,
+      "max": 2083.0,
+      "signs": {
+        "positive": 5,
+        "negative": 0,
+        "zero": 0
+      }
+    },
+    "genome_entropy_diff_endpoint": {
+      "n": 5,
+      "mean": -0.31935874699058253,
+      "sd": 0.3065264091304304,
+      "median": -0.26039094370514526,
+      "min": -0.7781026231635508,
+      "max": -0.03575221830740105,
+      "signs": {
+        "positive": 0,
+        "negative": 5,
+        "zero": 0
+      }
+    },
+    "clip_mean20_diff": {
+      "n": 5,
+      "mean": -0.002373197674751282,
+      "sd": 0.002118102380871675,
+      "median": -0.002389967441558838,
+      "min": -0.0054651349782943726,
+      "max": -0.00037772953510284424,
+      "signs": {
+        "positive": 0,
+        "negative": 5,
+        "zero": 0
+      }
+    },
+    "siglip_mean20_diff": {
+      "n": 5,
+      "mean": 0.0011115598678589577,
+      "sd": 0.6872658574430701,
+      "median": -0.2267232418060292,
+      "min": -0.8849560737609856,
+      "max": 0.8195051908493038,
+      "signs": {
+        "positive": 2,
+        "negative": 3,
+        "zero": 0
+      }
+    }
+  },
+  "confirmation_faster_minus_fixed": {
+    "n_pairs": 5,
+    "occupied_diff_endpoint": {
+      "n": 5,
+      "mean": 590.8,
+      "sd": 1288.8670218451553,
+      "median": 363.0,
+      "min": -689.0,
+      "max": 2746.0,
+      "signs": {
+        "positive": 4,
+        "negative": 1,
+        "zero": 0
+      }
+    },
+    "time_avg_occupied_1_1000_diff": {
+      "n": 5,
+      "mean": 470.12060000000054,
+      "sd": 620.6889123758385,
+      "median": 198.25400000000081,
+      "min": -175.29300000000148,
+      "max": 1361.742000000002,
+      "signs": {
+        "positive": 4,
+        "negative": 1,
+        "zero": 0
+      }
+    },
+    "same_mask_inside_diff_endpoint": {
+      "n": 5,
+      "mean": 1304.0,
+      "sd": 1224.2777462651193,
+      "median": 746.0,
+      "min": 212.0,
+      "max": 2950.0,
+      "signs": {
+        "positive": 5,
+        "negative": 0,
+        "zero": 0
+      }
+    },
+    "genome_entropy_diff_endpoint": {
+      "n": 5,
+      "mean": -0.09789378513189813,
+      "sd": 0.22785209264059827,
+      "median": -0.06271991294928014,
+      "min": -0.450055591553006,
+      "max": 0.142219670038485,
+      "signs": {
+        "positive": 2,
+        "negative": 3,
+        "zero": 0
+      }
+    },
+    "clip_mean20_diff": {
+      "n": 5,
+      "mean": -0.0001866459846496582,
+      "sd": 0.0011390472351230263,
+      "median": -0.0006034523248672485,
+      "min": -0.0015779286623001099,
+      "max": 0.0010965615510940552,
+      "signs": {
+        "positive": 2,
+        "negative": 3,
+        "zero": 0
+      }
+    },
+    "siglip_mean20_diff": {
+      "n": 5,
+      "mean": -0.16687891960144122,
+      "sd": 0.5080716461097982,
+      "median": -0.2955258846282973,
+      "min": -0.7150934696197524,
+      "max": 0.660489559173584,
+      "signs": {
+        "positive": 1,
+        "negative": 4,
+        "zero": 0
+      }
+    }
+  },
+  "original_all_contrasts_sign_clarification": {
+    "slower_minus_fixed": {
+      "n_pairs": 5,
+      "mean_occupied_diff": 403.2,
+      "occupied_signs": {
+        "positive": 3,
+        "negative": 2,
+        "zero": 0
+      },
+      "mean_same_mask_inside_diff": 1065.0,
+      "same_mask_food_signs_historically_labeled_Signs": {
+        "positive": 4,
+        "negative": 1,
+        "zero": 0
+      }
+    },
+    "faster_minus_fixed": {
+      "n_pairs": 5,
+      "mean_occupied_diff": 1979.6,
+      "occupied_signs": {
+        "positive": 5,
+        "negative": 0,
+        "zero": 0
+      },
+      "mean_same_mask_inside_diff": 1179.0,
+      "same_mask_food_signs_historically_labeled_Signs": {
+        "positive": 5,
+        "negative": 0,
+        "zero": 0
+      }
+    },
+    "slower_reverses_minus_fixed": {
+      "n_pairs": 5,
+      "mean_occupied_diff": -102.0,
+      "occupied_signs": {
+        "positive": 3,
+        "negative": 2,
+        "zero": 0
+      },
+      "mean_same_mask_inside_diff": -146.2,
+      "same_mask_food_signs_historically_labeled_Signs": {
+        "positive": 1,
+        "negative": 4,
+        "zero": 0
+      }
+    },
+    "slower_reverses_minus_slower": {
+      "n_pairs": 5,
+      "mean_occupied_diff": -505.2,
+      "occupied_signs": {
+        "positive": 0,
+        "negative": 5,
+        "zero": 0
+      },
+      "mean_same_mask_inside_diff": 160.4,
+      "same_mask_food_signs_historically_labeled_Signs": {
+        "positive": 4,
+        "negative": 1,
+        "zero": 0
+      }
+    }
+  },
+  "within_run_descriptive_correlations": {
+    "exploratory_n20": {
+      "clip_vs_occupied_rho": {
+        "n": 20,
+        "mean": 0.004586466165413529,
+        "sd": 0.58543159078565,
+        "median": -0.2443609022556391,
+        "min": -0.5894736842105263,
+        "max": 0.9609022556390977,
+        "positive_runs": 8,
+        "negative_runs": 12
+      },
+      "clip_vs_inside_source_rho": {
+        "n": 20,
+        "mean": 0.1242031567321358,
+        "sd": 0.6364159783742784,
+        "median": -0.16015037593984963,
+        "min": -0.705528444027081,
+        "max": 0.9714285714285714,
+        "positive_runs": 8,
+        "negative_runs": 12
+      },
+      "clip_vs_genome_entropy_rho": {
+        "n": 20,
+        "mean": -0.40751879699248117,
+        "sd": 0.6267955365277676,
+        "median": -0.7691729323308271,
+        "min": -0.9834586466165414,
+        "max": 0.5684210526315789,
+        "positive_runs": 7,
+        "negative_runs": 13
+      },
+      "siglip_vs_occupied_rho": {
+        "n": 20,
+        "mean": -0.09616541353383458,
+        "sd": 0.4330385906717509,
+        "median": -0.015037593984962405,
+        "min": -0.8721804511278195,
+        "max": 0.5609022556390978,
+        "positive_runs": 10,
+        "negative_runs": 10
+      },
+      "siglip_vs_inside_source_rho": {
+        "n": 20,
+        "mean": 0.03352908438231341,
+        "sd": 0.5400146392805664,
+        "median": -0.024080255613369926,
+        "min": -0.849624060150376,
+        "max": 0.9552464007616129,
+        "positive_runs": 9,
+        "negative_runs": 11
+      },
+      "siglip_vs_genome_entropy_rho": {
+        "n": 20,
+        "mean": -0.11616541353383458,
+        "sd": 0.6534582279416842,
+        "median": -0.11879699248120301,
+        "min": -0.9578947368421052,
+        "max": 0.8842105263157894,
+        "positive_runs": 9,
+        "negative_runs": 11
+      }
+    },
+    "confirmation_n10": {
+      "clip_vs_occupied_rho": {
+        "n": 10,
+        "mean": -0.02038264270819182,
+        "sd": 0.33632202020000246,
+        "median": -0.15112781954887217,
+        "min": -0.48721804511278194,
+        "max": 0.42255639097744363,
+        "positive_runs": 4,
+        "negative_runs": 6
+      },
+      "clip_vs_inside_source_rho": {
+        "n": 10,
+        "mean": 0.35103481413949394,
+        "sd": 0.5636262600927227,
+        "median": 0.5361940208843472,
+        "min": -0.36630314737866576,
+        "max": 0.9518796992481203,
+        "positive_runs": 6,
+        "negative_runs": 4
+      },
+      "clip_vs_genome_entropy_rho": {
+        "n": 10,
+        "mean": -0.4810526315789474,
+        "sd": 0.5339653904486659,
+        "median": -0.7631578947368421,
+        "min": -0.9518796992481203,
+        "max": 0.3157894736842105,
+        "positive_runs": 3,
+        "negative_runs": 7
+      },
+      "siglip_vs_occupied_rho": {
+        "n": 10,
+        "mean": -0.21782138720891842,
+        "sd": 0.4277990014609725,
+        "median": -0.14511278195488722,
+        "min": -0.8706766917293233,
+        "max": 0.48270676691729325,
+        "positive_runs": 2,
+        "negative_runs": 8
+      },
+      "siglip_vs_inside_source_rho": {
+        "n": 10,
+        "mean": 0.2037706007979849,
+        "sd": 0.5473640672126139,
+        "median": 0.31323779167968563,
+        "min": -0.7278195488721805,
+        "max": 0.9233082706766917,
+        "positive_runs": 7,
+        "negative_runs": 3
+      },
+      "siglip_vs_genome_entropy_rho": {
+        "n": 10,
+        "mean": -0.17278195488721804,
+        "sd": 0.6752541864217122,
+        "median": -0.41428571428571426,
+        "min": -0.9368421052631579,
+        "max": 0.718796992481203,
+        "positive_runs": 4,
+        "negative_runs": 6
+      }
+    }
+  },
+  "rank_and_sign_agreements": [
+    {
+      "scope": "run_level_exploratory_n20",
+      "model": "CLIP",
+      "vision_metric": "clip_mean20",
+      "ecosystem_metric": "endpoint_occupied",
+      "n": 20,
+      "spearman_rho": -0.1293233082706767,
+      "pearson_r": -0.31687666548037313,
+      "same_sign_count": 20,
+      "opposite_sign_count": 0,
+      "note": "Independent simulation run summaries (1 mean per run)"
+    },
+    {
+      "scope": "run_level_exploratory_n20",
+      "model": "CLIP",
+      "vision_metric": "clip_mean20",
+      "ecosystem_metric": "mean_occupied_1_1000",
+      "n": 20,
+      "spearman_rho": -0.09323308270676692,
+      "pearson_r": 0.02620068293800636,
+      "same_sign_count": 20,
+      "opposite_sign_count": 0,
+      "note": "Independent simulation run summaries (1 mean per run)"
+    },
+    {
+      "scope": "run_level_exploratory_n20",
+      "model": "CLIP",
+      "vision_metric": "clip_mean20",
+      "ecosystem_metric": "endpoint_inside_source",
+      "n": 20,
+      "spearman_rho": 0.03609022556390978,
+      "pearson_r": -0.04159581844863805,
+      "same_sign_count": 20,
+      "opposite_sign_count": 0,
+      "note": "Independent simulation run summaries (1 mean per run)"
+    },
+    {
+      "scope": "run_level_exploratory_n20",
+      "model": "CLIP",
+      "vision_metric": "clip_mean20",
+      "ecosystem_metric": "endpoint_genome_shannon_bits",
+      "n": 20,
+      "spearman_rho": -0.49473684210526314,
+      "pearson_r": -0.6171969545300905,
+      "same_sign_count": 20,
+      "opposite_sign_count": 0,
+      "note": "Independent simulation run summaries (1 mean per run)"
+    },
+    {
+      "scope": "run_level_exploratory_n20",
+      "model": "CLIP",
+      "vision_metric": "clip_endpoint_1000",
+      "ecosystem_metric": "endpoint_occupied",
+      "n": 20,
+      "spearman_rho": -0.4406015037593985,
+      "pearson_r": -0.37051501679203663,
+      "same_sign_count": 20,
+      "opposite_sign_count": 0,
+      "note": "Independent simulation run summaries (1 mean per run)"
+    },
+    {
+      "scope": "run_level_exploratory_n20",
+      "model": "CLIP",
+      "vision_metric": "clip_endpoint_1000",
+      "ecosystem_metric": "mean_occupied_1_1000",
+      "n": 20,
+      "spearman_rho": -0.4481203007518797,
+      "pearson_r": -0.20827248908448048,
+      "same_sign_count": 20,
+      "opposite_sign_count": 0,
+      "note": "Independent simulation run summaries (1 mean per run)"
+    },
+    {
+      "scope": "run_level_exploratory_n20",
+      "model": "CLIP",
+      "vision_metric": "clip_endpoint_1000",
+      "ecosystem_metric": "endpoint_inside_source",
+      "n": 20,
+      "spearman_rho": -0.46015037593984964,
+      "pearson_r": -0.37971913097092114,
+      "same_sign_count": 20,
+      "opposite_sign_count": 0,
+      "note": "Independent simulation run summaries (1 mean per run)"
+    },
+    {
+      "scope": "run_level_exploratory_n20",
+      "model": "CLIP",
+      "vision_metric": "clip_endpoint_1000",
+      "ecosystem_metric": "endpoint_genome_shannon_bits",
+      "n": 20,
+      "spearman_rho": 0.27669172932330827,
+      "pearson_r": 0.2465523685773508,
+      "same_sign_count": 20,
+      "opposite_sign_count": 0,
+      "note": "Independent simulation run summaries (1 mean per run)"
+    },
+    {
+      "scope": "run_level_exploratory_n20",
+      "model": "SigLIP",
+      "vision_metric": "siglip_mean20",
+      "ecosystem_metric": "endpoint_occupied",
+      "n": 20,
+      "spearman_rho": 0.5007518796992482,
+      "pearson_r": 0.70857182556667,
+      "same_sign_count": 0,
+      "opposite_sign_count": 20,
+      "note": "Independent simulation run summaries (1 mean per run)"
+    },
+    {
+      "scope": "run_level_exploratory_n20",
+      "model": "SigLIP",
+      "vision_metric": "siglip_mean20",
+      "ecosystem_metric": "mean_occupied_1_1000",
+      "n": 20,
+      "spearman_rho": 0.48120300751879697,
+      "pearson_r": 0.4829776593442942,
+      "same_sign_count": 0,
+      "opposite_sign_count": 20,
+      "note": "Independent simulation run summaries (1 mean per run)"
+    },
+    {
+      "scope": "run_level_exploratory_n20",
+      "model": "SigLIP",
+      "vision_metric": "siglip_mean20",
+      "ecosystem_metric": "endpoint_inside_source",
+      "n": 20,
+      "spearman_rho": 0.3458646616541353,
+      "pearson_r": 0.4839353495480638,
+      "same_sign_count": 0,
+      "opposite_sign_count": 20,
+      "note": "Independent simulation run summaries (1 mean per run)"
+    },
+    {
+      "scope": "run_level_exploratory_n20",
+      "model": "SigLIP",
+      "vision_metric": "siglip_mean20",
+      "ecosystem_metric": "endpoint_genome_shannon_bits",
+      "n": 20,
+      "spearman_rho": 0.675187969924812,
+      "pearson_r": 0.7450588458852373,
+      "same_sign_count": 0,
+      "opposite_sign_count": 20,
+      "note": "Independent simulation run summaries (1 mean per run)"
+    },
+    {
+      "scope": "run_level_exploratory_n20",
+      "model": "SigLIP",
+      "vision_metric": "siglip_endpoint_1000",
+      "ecosystem_metric": "endpoint_occupied",
+      "n": 20,
+      "spearman_rho": 0.3774436090225564,
+      "pearson_r": 0.49176557907371415,
+      "same_sign_count": 0,
+      "opposite_sign_count": 20,
+      "note": "Independent simulation run summaries (1 mean per run)"
+    },
+    {
+      "scope": "run_level_exploratory_n20",
+      "model": "SigLIP",
+      "vision_metric": "siglip_endpoint_1000",
+      "ecosystem_metric": "mean_occupied_1_1000",
+      "n": 20,
+      "spearman_rho": 0.3473684210526316,
+      "pearson_r": 0.29380199468319707,
+      "same_sign_count": 0,
+      "opposite_sign_count": 20,
+      "note": "Independent simulation run summaries (1 mean per run)"
+    },
+    {
+      "scope": "run_level_exploratory_n20",
+      "model": "SigLIP",
+      "vision_metric": "siglip_endpoint_1000",
+      "ecosystem_metric": "endpoint_inside_source",
+      "n": 20,
+      "spearman_rho": 0.15338345864661654,
+      "pearson_r": 0.15024263931541307,
+      "same_sign_count": 0,
+      "opposite_sign_count": 20,
+      "note": "Independent simulation run summaries (1 mean per run)"
+    },
+    {
+      "scope": "run_level_exploratory_n20",
+      "model": "SigLIP",
+      "vision_metric": "siglip_endpoint_1000",
+      "ecosystem_metric": "endpoint_genome_shannon_bits",
+      "n": 20,
+      "spearman_rho": 0.8180451127819549,
+      "pearson_r": 0.9027872372065925,
+      "same_sign_count": 0,
+      "opposite_sign_count": 20,
+      "note": "Independent simulation run summaries (1 mean per run)"
+    },
+    {
+      "scope": "run_level_confirmation_n10",
+      "model": "CLIP",
+      "vision_metric": "clip_mean20",
+      "ecosystem_metric": "endpoint_occupied",
+      "n": 10,
+      "spearman_rho": -0.47878787878787876,
+      "pearson_r": -0.9184662591836716,
+      "same_sign_count": 10,
+      "opposite_sign_count": 0,
+      "note": "Independent simulation run summaries (1 mean per run)"
+    },
+    {
+      "scope": "run_level_confirmation_n10",
+      "model": "CLIP",
+      "vision_metric": "clip_mean20",
+      "ecosystem_metric": "mean_occupied_1_1000",
+      "n": 10,
+      "spearman_rho": -0.7090909090909091,
+      "pearson_r": -0.8710966418589614,
+      "same_sign_count": 10,
+      "opposite_sign_count": 0,
+      "note": "Independent simulation run summaries (1 mean per run)"
+    },
+    {
+      "scope": "run_level_confirmation_n10",
+      "model": "CLIP",
+      "vision_metric": "clip_mean20",
+      "ecosystem_metric": "endpoint_inside_source",
+      "n": 10,
+      "spearman_rho": -0.06666666666666667,
+      "pearson_r": -0.7283360626641286,
+      "same_sign_count": 10,
+      "opposite_sign_count": 0,
+      "note": "Independent simulation run summaries (1 mean per run)"
+    },
+    {
+      "scope": "run_level_confirmation_n10",
+      "model": "CLIP",
+      "vision_metric": "clip_mean20",
+      "ecosystem_metric": "endpoint_genome_shannon_bits",
+      "n": 10,
+      "spearman_rho": -0.006060606060606061,
+      "pearson_r": 0.6139733403344466,
+      "same_sign_count": 10,
+      "opposite_sign_count": 0,
+      "note": "Independent simulation run summaries (1 mean per run)"
+    },
+    {
+      "scope": "run_level_confirmation_n10",
+      "model": "CLIP",
+      "vision_metric": "clip_endpoint_1000",
+      "ecosystem_metric": "endpoint_occupied",
+      "n": 10,
+      "spearman_rho": -0.6363636363636364,
+      "pearson_r": -0.8908344406474137,
+      "same_sign_count": 10,
+      "opposite_sign_count": 0,
+      "note": "Independent simulation run summaries (1 mean per run)"
+    },
+    {
+      "scope": "run_level_confirmation_n10",
+      "model": "CLIP",
+      "vision_metric": "clip_endpoint_1000",
+      "ecosystem_metric": "mean_occupied_1_1000",
+      "n": 10,
+      "spearman_rho": -0.8545454545454545,
+      "pearson_r": -0.8973629709912269,
+      "same_sign_count": 10,
+      "opposite_sign_count": 0,
+      "note": "Independent simulation run summaries (1 mean per run)"
+    },
+    {
+      "scope": "run_level_confirmation_n10",
+      "model": "CLIP",
+      "vision_metric": "clip_endpoint_1000",
+      "ecosystem_metric": "endpoint_inside_source",
+      "n": 10,
+      "spearman_rho": -0.11515151515151516,
+      "pearson_r": -0.6498756297686566,
+      "same_sign_count": 10,
+      "opposite_sign_count": 0,
+      "note": "Independent simulation run summaries (1 mean per run)"
+    },
+    {
+      "scope": "run_level_confirmation_n10",
+      "model": "CLIP",
+      "vision_metric": "clip_endpoint_1000",
+      "ecosystem_metric": "endpoint_genome_shannon_bits",
+      "n": 10,
+      "spearman_rho": 0.030303030303030304,
+      "pearson_r": 0.4995379846459655,
+      "same_sign_count": 10,
+      "opposite_sign_count": 0,
+      "note": "Independent simulation run summaries (1 mean per run)"
+    },
+    {
+      "scope": "run_level_confirmation_n10",
+      "model": "SigLIP",
+      "vision_metric": "siglip_mean20",
+      "ecosystem_metric": "endpoint_occupied",
+      "n": 10,
+      "spearman_rho": -0.5151515151515151,
+      "pearson_r": -0.605252806603476,
+      "same_sign_count": 0,
+      "opposite_sign_count": 10,
+      "note": "Independent simulation run summaries (1 mean per run)"
+    },
+    {
+      "scope": "run_level_confirmation_n10",
+      "model": "SigLIP",
+      "vision_metric": "siglip_mean20",
+      "ecosystem_metric": "mean_occupied_1_1000",
+      "n": 10,
+      "spearman_rho": -0.28484848484848485,
+      "pearson_r": -0.3635247519548693,
+      "same_sign_count": 0,
+      "opposite_sign_count": 10,
+      "note": "Independent simulation run summaries (1 mean per run)"
+    },
+    {
+      "scope": "run_level_confirmation_n10",
+      "model": "SigLIP",
+      "vision_metric": "siglip_mean20",
+      "ecosystem_metric": "endpoint_inside_source",
+      "n": 10,
+      "spearman_rho": -0.8909090909090909,
+      "pearson_r": -0.855583696653364,
+      "same_sign_count": 0,
+      "opposite_sign_count": 10,
+      "note": "Independent simulation run summaries (1 mean per run)"
+    },
+    {
+      "scope": "run_level_confirmation_n10",
+      "model": "SigLIP",
+      "vision_metric": "siglip_mean20",
+      "ecosystem_metric": "endpoint_genome_shannon_bits",
+      "n": 10,
+      "spearman_rho": 0.9757575757575757,
+      "pearson_r": 0.9353723208336856,
+      "same_sign_count": 0,
+      "opposite_sign_count": 10,
+      "note": "Independent simulation run summaries (1 mean per run)"
+    },
+    {
+      "scope": "run_level_confirmation_n10",
+      "model": "SigLIP",
+      "vision_metric": "siglip_endpoint_1000",
+      "ecosystem_metric": "endpoint_occupied",
+      "n": 10,
+      "spearman_rho": -0.6121212121212121,
+      "pearson_r": -0.853313378435857,
+      "same_sign_count": 0,
+      "opposite_sign_count": 10,
+      "note": "Independent simulation run summaries (1 mean per run)"
+    },
+    {
+      "scope": "run_level_confirmation_n10",
+      "model": "SigLIP",
+      "vision_metric": "siglip_endpoint_1000",
+      "ecosystem_metric": "mean_occupied_1_1000",
+      "n": 10,
+      "spearman_rho": -0.4666666666666667,
+      "pearson_r": -0.7186313687193232,
+      "same_sign_count": 0,
+      "opposite_sign_count": 10,
+      "note": "Independent simulation run summaries (1 mean per run)"
+    },
+    {
+      "scope": "run_level_confirmation_n10",
+      "model": "SigLIP",
+      "vision_metric": "siglip_endpoint_1000",
+      "ecosystem_metric": "endpoint_inside_source",
+      "n": 10,
+      "spearman_rho": -0.8424242424242424,
+      "pearson_r": -0.9300028225591433,
+      "same_sign_count": 0,
+      "opposite_sign_count": 10,
+      "note": "Independent simulation run summaries (1 mean per run)"
+    },
+    {
+      "scope": "run_level_confirmation_n10",
+      "model": "SigLIP",
+      "vision_metric": "siglip_endpoint_1000",
+      "ecosystem_metric": "endpoint_genome_shannon_bits",
+      "n": 10,
+      "spearman_rho": 0.793939393939394,
+      "pearson_r": 0.8969659001928635,
+      "same_sign_count": 0,
+      "opposite_sign_count": 10,
+      "note": "Independent simulation run summaries (1 mean per run)"
+    },
+    {
+      "scope": "run_level_combined_n30",
+      "model": "CLIP",
+      "vision_metric": "clip_mean20",
+      "ecosystem_metric": "endpoint_occupied",
+      "n": 30,
+      "spearman_rho": -0.37842046718576194,
+      "pearson_r": -0.5123791927618366,
+      "same_sign_count": 30,
+      "opposite_sign_count": 0,
+      "note": "Independent simulation run summaries (1 mean per run)"
+    },
+    {
+      "scope": "run_level_combined_n30",
+      "model": "CLIP",
+      "vision_metric": "clip_mean20",
+      "ecosystem_metric": "mean_occupied_1_1000",
+      "n": 30,
+      "spearman_rho": -0.2467185761957731,
+      "pearson_r": -0.18107951061167213,
+      "same_sign_count": 30,
+      "opposite_sign_count": 0,
+      "note": "Independent simulation run summaries (1 mean per run)"
+    },
+    {
+      "scope": "run_level_combined_n30",
+      "model": "CLIP",
+      "vision_metric": "clip_mean20",
+      "ecosystem_metric": "endpoint_inside_source",
+      "n": 30,
+      "spearman_rho": -0.10789766407119021,
+      "pearson_r": -0.24698512730963382,
+      "same_sign_count": 30,
+      "opposite_sign_count": 0,
+      "note": "Independent simulation run summaries (1 mean per run)"
+    },
+    {
+      "scope": "run_level_combined_n30",
+      "model": "CLIP",
+      "vision_metric": "clip_mean20",
+      "ecosystem_metric": "endpoint_genome_shannon_bits",
+      "n": 30,
+      "spearman_rho": -0.3228031145717464,
+      "pearson_r": -0.15545269248581078,
+      "same_sign_count": 30,
+      "opposite_sign_count": 0,
+      "note": "Independent simulation run summaries (1 mean per run)"
+    },
+    {
+      "scope": "run_level_combined_n30",
+      "model": "CLIP",
+      "vision_metric": "clip_endpoint_1000",
+      "ecosystem_metric": "endpoint_occupied",
+      "n": 30,
+      "spearman_rho": -0.49810901001112345,
+      "pearson_r": -0.641937550248392,
+      "same_sign_count": 30,
+      "opposite_sign_count": 0,
+      "note": "Independent simulation run summaries (1 mean per run)"
+    },
+    {
+      "scope": "run_level_combined_n30",
+      "model": "CLIP",
+      "vision_metric": "clip_endpoint_1000",
+      "ecosystem_metric": "mean_occupied_1_1000",
+      "n": 30,
+      "spearman_rho": -0.4807563959955506,
+      "pearson_r": -0.4533573554035503,
+      "same_sign_count": 30,
+      "opposite_sign_count": 0,
+      "note": "Independent simulation run summaries (1 mean per run)"
+    },
+    {
+      "scope": "run_level_combined_n30",
+      "model": "CLIP",
+      "vision_metric": "clip_endpoint_1000",
+      "ecosystem_metric": "endpoint_inside_source",
+      "n": 30,
+      "spearman_rho": -0.36907675194660733,
+      "pearson_r": -0.4955213540580213,
+      "same_sign_count": 30,
+      "opposite_sign_count": 0,
+      "note": "Independent simulation run summaries (1 mean per run)"
+    },
+    {
+      "scope": "run_level_combined_n30",
+      "model": "CLIP",
+      "vision_metric": "clip_endpoint_1000",
+      "ecosystem_metric": "endpoint_genome_shannon_bits",
+      "n": 30,
+      "spearman_rho": 0.060289210233592884,
+      "pearson_r": 0.34009907900446656,
+      "same_sign_count": 30,
+      "opposite_sign_count": 0,
+      "note": "Independent simulation run summaries (1 mean per run)"
+    },
+    {
+      "scope": "run_level_combined_n30",
+      "model": "SigLIP",
+      "vision_metric": "siglip_mean20",
+      "ecosystem_metric": "endpoint_occupied",
+      "n": 30,
+      "spearman_rho": 0.29521690767519465,
+      "pearson_r": 0.30101379296452513,
+      "same_sign_count": 0,
+      "opposite_sign_count": 30,
+      "note": "Independent simulation run summaries (1 mean per run)"
+    },
+    {
+      "scope": "run_level_combined_n30",
+      "model": "SigLIP",
+      "vision_metric": "siglip_mean20",
+      "ecosystem_metric": "mean_occupied_1_1000",
+      "n": 30,
+      "spearman_rho": 0.20845383759733035,
+      "pearson_r": 0.27120817739266795,
+      "same_sign_count": 0,
+      "opposite_sign_count": 30,
+      "note": "Independent simulation run summaries (1 mean per run)"
+    },
+    {
+      "scope": "run_level_combined_n30",
+      "model": "SigLIP",
+      "vision_metric": "siglip_mean20",
+      "ecosystem_metric": "endpoint_inside_source",
+      "n": 30,
+      "spearman_rho": -0.0389321468298109,
+      "pearson_r": 0.07662750849420047,
+      "same_sign_count": 0,
+      "opposite_sign_count": 30,
+      "note": "Independent simulation run summaries (1 mean per run)"
+    },
+    {
+      "scope": "run_level_combined_n30",
+      "model": "SigLIP",
+      "vision_metric": "siglip_mean20",
+      "ecosystem_metric": "endpoint_genome_shannon_bits",
+      "n": 30,
+      "spearman_rho": 0.7632925472747497,
+      "pearson_r": 0.7754621160770182,
+      "same_sign_count": 0,
+      "opposite_sign_count": 30,
+      "note": "Independent simulation run summaries (1 mean per run)"
+    },
+    {
+      "scope": "run_level_combined_n30",
+      "model": "SigLIP",
+      "vision_metric": "siglip_endpoint_1000",
+      "ecosystem_metric": "endpoint_occupied",
+      "n": 30,
+      "spearman_rho": 0.11457174638487208,
+      "pearson_r": 0.04010019791810409,
+      "same_sign_count": 0,
+      "opposite_sign_count": 30,
+      "note": "Independent simulation run summaries (1 mean per run)"
+    },
+    {
+      "scope": "run_level_combined_n30",
+      "model": "SigLIP",
+      "vision_metric": "siglip_endpoint_1000",
+      "ecosystem_metric": "mean_occupied_1_1000",
+      "n": 30,
+      "spearman_rho": 0.03225806451612903,
+      "pearson_r": 0.014450285556817176,
+      "same_sign_count": 0,
+      "opposite_sign_count": 30,
+      "note": "Independent simulation run summaries (1 mean per run)"
+    },
+    {
+      "scope": "run_level_combined_n30",
+      "model": "SigLIP",
+      "vision_metric": "siglip_endpoint_1000",
+      "ecosystem_metric": "endpoint_inside_source",
+      "n": 30,
+      "spearman_rho": -0.20578420467185762,
+      "pearson_r": -0.2061445535019939,
+      "same_sign_count": 0,
+      "opposite_sign_count": 30,
+      "note": "Independent simulation run summaries (1 mean per run)"
+    },
+    {
+      "scope": "run_level_combined_n30",
+      "model": "SigLIP",
+      "vision_metric": "siglip_endpoint_1000",
+      "ecosystem_metric": "endpoint_genome_shannon_bits",
+      "n": 30,
+      "spearman_rho": 0.8020022246941045,
+      "pearson_r": 0.8611442497862931,
+      "same_sign_count": 0,
+      "opposite_sign_count": 30,
+      "note": "Independent simulation run summaries (1 mean per run)"
+    },
+    {
+      "scope": "paired_ff_exploratory_n5",
+      "model": "CLIP",
+      "vision_metric": "clip_mean20_diff",
+      "ecosystem_metric": "occupied_diff_endpoint",
+      "n": 5,
+      "spearman_rho": -0.1,
+      "pearson_r": -0.3032406436679104,
+      "same_sign_count": 0,
+      "opposite_sign_count": 5,
+      "note": "Matched-seed faster minus fixed deltas"
+    },
+    {
+      "scope": "paired_ff_exploratory_n5",
+      "model": "CLIP",
+      "vision_metric": "clip_mean20_diff",
+      "ecosystem_metric": "time_avg_occupied_1_1000_diff",
+      "n": 5,
+      "spearman_rho": 0.1,
+      "pearson_r": 0.05704464572179412,
+      "same_sign_count": 0,
+      "opposite_sign_count": 5,
+      "note": "Matched-seed faster minus fixed deltas"
+    },
+    {
+      "scope": "paired_ff_exploratory_n5",
+      "model": "CLIP",
+      "vision_metric": "clip_mean20_diff",
+      "ecosystem_metric": "same_mask_inside_diff_endpoint",
+      "n": 5,
+      "spearman_rho": -0.1,
+      "pearson_r": -0.20628408831559236,
+      "same_sign_count": 0,
+      "opposite_sign_count": 5,
+      "note": "Matched-seed faster minus fixed deltas"
+    },
+    {
+      "scope": "paired_ff_exploratory_n5",
+      "model": "CLIP",
+      "vision_metric": "clip_mean20_diff",
+      "ecosystem_metric": "genome_entropy_diff_endpoint",
+      "n": 5,
+      "spearman_rho": 0.5,
+      "pearson_r": 0.3464722705931097,
+      "same_sign_count": 5,
+      "opposite_sign_count": 0,
+      "note": "Matched-seed faster minus fixed deltas"
+    },
+    {
+      "scope": "paired_ff_exploratory_n5",
+      "model": "CLIP",
+      "vision_metric": "clip_endpoint_diff",
+      "ecosystem_metric": "occupied_diff_endpoint",
+      "n": 5,
+      "spearman_rho": -0.5,
+      "pearson_r": -0.6640539824326199,
+      "same_sign_count": 2,
+      "opposite_sign_count": 3,
+      "note": "Matched-seed faster minus fixed deltas"
+    },
+    {
+      "scope": "paired_ff_exploratory_n5",
+      "model": "CLIP",
+      "vision_metric": "clip_endpoint_diff",
+      "ecosystem_metric": "time_avg_occupied_1_1000_diff",
+      "n": 5,
+      "spearman_rho": -0.6,
+      "pearson_r": -0.4410859956481556,
+      "same_sign_count": 2,
+      "opposite_sign_count": 3,
+      "note": "Matched-seed faster minus fixed deltas"
+    },
+    {
+      "scope": "paired_ff_exploratory_n5",
+      "model": "CLIP",
+      "vision_metric": "clip_endpoint_diff",
+      "ecosystem_metric": "same_mask_inside_diff_endpoint",
+      "n": 5,
+      "spearman_rho": -0.6,
+      "pearson_r": -0.05070701334092778,
+      "same_sign_count": 2,
+      "opposite_sign_count": 3,
+      "note": "Matched-seed faster minus fixed deltas"
+    },
+    {
+      "scope": "paired_ff_exploratory_n5",
+      "model": "CLIP",
+      "vision_metric": "clip_endpoint_diff",
+      "ecosystem_metric": "genome_entropy_diff_endpoint",
+      "n": 5,
+      "spearman_rho": 0.6,
+      "pearson_r": 0.7660366809238809,
+      "same_sign_count": 3,
+      "opposite_sign_count": 2,
+      "note": "Matched-seed faster minus fixed deltas"
+    },
+    {
+      "scope": "paired_ff_exploratory_n5",
+      "model": "SigLIP",
+      "vision_metric": "siglip_mean20_diff",
+      "ecosystem_metric": "occupied_diff_endpoint",
+      "n": 5,
+      "spearman_rho": -0.1,
+      "pearson_r": -0.4039460314396238,
+      "same_sign_count": 2,
+      "opposite_sign_count": 3,
+      "note": "Matched-seed faster minus fixed deltas"
+    },
+    {
+      "scope": "paired_ff_exploratory_n5",
+      "model": "SigLIP",
+      "vision_metric": "siglip_mean20_diff",
+      "ecosystem_metric": "time_avg_occupied_1_1000_diff",
+      "n": 5,
+      "spearman_rho": 0.1,
+      "pearson_r": 0.15571347681744557,
+      "same_sign_count": 2,
+      "opposite_sign_count": 3,
+      "note": "Matched-seed faster minus fixed deltas"
+    },
+    {
+      "scope": "paired_ff_exploratory_n5",
+      "model": "SigLIP",
+      "vision_metric": "siglip_mean20_diff",
+      "ecosystem_metric": "same_mask_inside_diff_endpoint",
+      "n": 5,
+      "spearman_rho": -0.1,
+      "pearson_r": -0.059388322521829,
+      "same_sign_count": 2,
+      "opposite_sign_count": 3,
+      "note": "Matched-seed faster minus fixed deltas"
+    },
+    {
+      "scope": "paired_ff_exploratory_n5",
+      "model": "SigLIP",
+      "vision_metric": "siglip_mean20_diff",
+      "ecosystem_metric": "genome_entropy_diff_endpoint",
+      "n": 5,
+      "spearman_rho": 0.5,
+      "pearson_r": 0.5020773577978868,
+      "same_sign_count": 3,
+      "opposite_sign_count": 2,
+      "note": "Matched-seed faster minus fixed deltas"
+    },
+    {
+      "scope": "paired_ff_exploratory_n5",
+      "model": "SigLIP",
+      "vision_metric": "siglip_endpoint_diff",
+      "ecosystem_metric": "occupied_diff_endpoint",
+      "n": 5,
+      "spearman_rho": -0.6,
+      "pearson_r": -0.4067471054231456,
+      "same_sign_count": 1,
+      "opposite_sign_count": 4,
+      "note": "Matched-seed faster minus fixed deltas"
+    },
+    {
+      "scope": "paired_ff_exploratory_n5",
+      "model": "SigLIP",
+      "vision_metric": "siglip_endpoint_diff",
+      "ecosystem_metric": "time_avg_occupied_1_1000_diff",
+      "n": 5,
+      "spearman_rho": -0.1,
+      "pearson_r": -0.24465133113136006,
+      "same_sign_count": 1,
+      "opposite_sign_count": 4,
+      "note": "Matched-seed faster minus fixed deltas"
+    },
+    {
+      "scope": "paired_ff_exploratory_n5",
+      "model": "SigLIP",
+      "vision_metric": "siglip_endpoint_diff",
+      "ecosystem_metric": "same_mask_inside_diff_endpoint",
+      "n": 5,
+      "spearman_rho": -0.4,
+      "pearson_r": 0.10485905912550599,
+      "same_sign_count": 1,
+      "opposite_sign_count": 4,
+      "note": "Matched-seed faster minus fixed deltas"
+    },
+    {
+      "scope": "paired_ff_exploratory_n5",
+      "model": "SigLIP",
+      "vision_metric": "siglip_endpoint_diff",
+      "ecosystem_metric": "genome_entropy_diff_endpoint",
+      "n": 5,
+      "spearman_rho": 0.9,
+      "pearson_r": 0.5901240648996255,
+      "same_sign_count": 4,
+      "opposite_sign_count": 1,
+      "note": "Matched-seed faster minus fixed deltas"
+    },
+    {
+      "scope": "paired_ff_confirmation_n5",
+      "model": "CLIP",
+      "vision_metric": "clip_mean20_diff",
+      "ecosystem_metric": "occupied_diff_endpoint",
+      "n": 5,
+      "spearman_rho": 0.9,
+      "pearson_r": 0.7904489507256253,
+      "same_sign_count": 3,
+      "opposite_sign_count": 2,
+      "note": "Matched-seed faster minus fixed deltas"
+    },
+    {
+      "scope": "paired_ff_confirmation_n5",
+      "model": "CLIP",
+      "vision_metric": "clip_mean20_diff",
+      "ecosystem_metric": "time_avg_occupied_1_1000_diff",
+      "n": 5,
+      "spearman_rho": 0.6,
+      "pearson_r": 0.5611841568857562,
+      "same_sign_count": 3,
+      "opposite_sign_count": 2,
+      "note": "Matched-seed faster minus fixed deltas"
+    },
+    {
+      "scope": "paired_ff_confirmation_n5",
+      "model": "CLIP",
+      "vision_metric": "clip_mean20_diff",
+      "ecosystem_metric": "same_mask_inside_diff_endpoint",
+      "n": 5,
+      "spearman_rho": 0.2,
+      "pearson_r": 0.26730546958137336,
+      "same_sign_count": 2,
+      "opposite_sign_count": 3,
+      "note": "Matched-seed faster minus fixed deltas"
+    },
+    {
+      "scope": "paired_ff_confirmation_n5",
+      "model": "CLIP",
+      "vision_metric": "clip_mean20_diff",
+      "ecosystem_metric": "genome_entropy_diff_endpoint",
+      "n": 5,
+      "spearman_rho": -1.0,
+      "pearson_r": -0.9136918636375441,
+      "same_sign_count": 1,
+      "opposite_sign_count": 4,
+      "note": "Matched-seed faster minus fixed deltas"
+    },
+    {
+      "scope": "paired_ff_confirmation_n5",
+      "model": "CLIP",
+      "vision_metric": "clip_endpoint_diff",
+      "ecosystem_metric": "occupied_diff_endpoint",
+      "n": 5,
+      "spearman_rho": -0.2,
+      "pearson_r": -0.380805644062375,
+      "same_sign_count": 1,
+      "opposite_sign_count": 4,
+      "note": "Matched-seed faster minus fixed deltas"
+    },
+    {
+      "scope": "paired_ff_confirmation_n5",
+      "model": "CLIP",
+      "vision_metric": "clip_endpoint_diff",
+      "ecosystem_metric": "time_avg_occupied_1_1000_diff",
+      "n": 5,
+      "spearman_rho": -0.8,
+      "pearson_r": -0.7322437806511177,
+      "same_sign_count": 1,
+      "opposite_sign_count": 4,
+      "note": "Matched-seed faster minus fixed deltas"
+    },
+    {
+      "scope": "paired_ff_confirmation_n5",
+      "model": "CLIP",
+      "vision_metric": "clip_endpoint_diff",
+      "ecosystem_metric": "same_mask_inside_diff_endpoint",
+      "n": 5,
+      "spearman_rho": -0.6,
+      "pearson_r": -0.7174587106733493,
+      "same_sign_count": 2,
+      "opposite_sign_count": 3,
+      "note": "Matched-seed faster minus fixed deltas"
+    },
+    {
+      "scope": "paired_ff_confirmation_n5",
+      "model": "CLIP",
+      "vision_metric": "clip_endpoint_diff",
+      "ecosystem_metric": "genome_entropy_diff_endpoint",
+      "n": 5,
+      "spearman_rho": 0.0,
+      "pearson_r": 0.14140636493255287,
+      "same_sign_count": 3,
+      "opposite_sign_count": 2,
+      "note": "Matched-seed faster minus fixed deltas"
+    },
+    {
+      "scope": "paired_ff_confirmation_n5",
+      "model": "SigLIP",
+      "vision_metric": "siglip_mean20_diff",
+      "ecosystem_metric": "occupied_diff_endpoint",
+      "n": 5,
+      "spearman_rho": -0.9,
+      "pearson_r": -0.8238394337062364,
+      "same_sign_count": 0,
+      "opposite_sign_count": 5,
+      "note": "Matched-seed faster minus fixed deltas"
+    },
+    {
+      "scope": "paired_ff_confirmation_n5",
+      "model": "SigLIP",
+      "vision_metric": "siglip_mean20_diff",
+      "ecosystem_metric": "time_avg_occupied_1_1000_diff",
+      "n": 5,
+      "spearman_rho": -0.9,
+      "pearson_r": -0.8174969531898946,
+      "same_sign_count": 0,
+      "opposite_sign_count": 5,
+      "note": "Matched-seed faster minus fixed deltas"
+    },
+    {
+      "scope": "paired_ff_confirmation_n5",
+      "model": "SigLIP",
+      "vision_metric": "siglip_mean20_diff",
+      "ecosystem_metric": "same_mask_inside_diff_endpoint",
+      "n": 5,
+      "spearman_rho": -0.2,
+      "pearson_r": -0.5356422969926852,
+      "same_sign_count": 1,
+      "opposite_sign_count": 4,
+      "note": "Matched-seed faster minus fixed deltas"
+    },
+    {
+      "scope": "paired_ff_confirmation_n5",
+      "model": "SigLIP",
+      "vision_metric": "siglip_mean20_diff",
+      "ecosystem_metric": "genome_entropy_diff_endpoint",
+      "n": 5,
+      "spearman_rho": 0.7,
+      "pearson_r": 0.7896426249866796,
+      "same_sign_count": 4,
+      "opposite_sign_count": 1,
+      "note": "Matched-seed faster minus fixed deltas"
+    },
+    {
+      "scope": "paired_ff_confirmation_n5",
+      "model": "SigLIP",
+      "vision_metric": "siglip_endpoint_diff",
+      "ecosystem_metric": "occupied_diff_endpoint",
+      "n": 5,
+      "spearman_rho": -0.7,
+      "pearson_r": -0.8670138693387164,
+      "same_sign_count": 1,
+      "opposite_sign_count": 4,
+      "note": "Matched-seed faster minus fixed deltas"
+    },
+    {
+      "scope": "paired_ff_confirmation_n5",
+      "model": "SigLIP",
+      "vision_metric": "siglip_endpoint_diff",
+      "ecosystem_metric": "time_avg_occupied_1_1000_diff",
+      "n": 5,
+      "spearman_rho": -1.0,
+      "pearson_r": -0.9577816196338602,
+      "same_sign_count": 1,
+      "opposite_sign_count": 4,
+      "note": "Matched-seed faster minus fixed deltas"
+    },
+    {
+      "scope": "paired_ff_confirmation_n5",
+      "model": "SigLIP",
+      "vision_metric": "siglip_endpoint_diff",
+      "ecosystem_metric": "same_mask_inside_diff_endpoint",
+      "n": 5,
+      "spearman_rho": -0.6,
+      "pearson_r": -0.705045921125065,
+      "same_sign_count": 2,
+      "opposite_sign_count": 3,
+      "note": "Matched-seed faster minus fixed deltas"
+    },
+    {
+      "scope": "paired_ff_confirmation_n5",
+      "model": "SigLIP",
+      "vision_metric": "siglip_endpoint_diff",
+      "ecosystem_metric": "genome_entropy_diff_endpoint",
+      "n": 5,
+      "spearman_rho": 0.6,
+      "pearson_r": 0.7573689373028897,
+      "same_sign_count": 3,
+      "opposite_sign_count": 2,
+      "note": "Matched-seed faster minus fixed deltas"
+    },
+    {
+      "scope": "paired_ff_combined_n10",
+      "model": "CLIP",
+      "vision_metric": "clip_mean20_diff",
+      "ecosystem_metric": "occupied_diff_endpoint",
+      "n": 10,
+      "spearman_rho": -0.01818181818181818,
+      "pearson_r": -0.24660766251913993,
+      "same_sign_count": 3,
+      "opposite_sign_count": 7,
+      "note": "Matched-seed faster minus fixed deltas"
+    },
+    {
+      "scope": "paired_ff_combined_n10",
+      "model": "CLIP",
+      "vision_metric": "clip_mean20_diff",
+      "ecosystem_metric": "time_avg_occupied_1_1000_diff",
+      "n": 10,
+      "spearman_rho": 0.2,
+      "pearson_r": 0.10615411679299694,
+      "same_sign_count": 3,
+      "opposite_sign_count": 7,
+      "note": "Matched-seed faster minus fixed deltas"
+    },
+    {
+      "scope": "paired_ff_combined_n10",
+      "model": "CLIP",
+      "vision_metric": "clip_mean20_diff",
+      "ecosystem_metric": "same_mask_inside_diff_endpoint",
+      "n": 10,
+      "spearman_rho": 0.17575757575757575,
+      "pearson_r": 0.03727956076771996,
+      "same_sign_count": 2,
+      "opposite_sign_count": 8,
+      "note": "Matched-seed faster minus fixed deltas"
+    },
+    {
+      "scope": "paired_ff_combined_n10",
+      "model": "CLIP",
+      "vision_metric": "clip_mean20_diff",
+      "ecosystem_metric": "genome_entropy_diff_endpoint",
+      "n": 10,
+      "spearman_rho": 0.10303030303030303,
+      "pearson_r": 0.2334218010856596,
+      "same_sign_count": 6,
+      "opposite_sign_count": 4,
+      "note": "Matched-seed faster minus fixed deltas"
+    },
+    {
+      "scope": "paired_ff_combined_n10",
+      "model": "CLIP",
+      "vision_metric": "clip_endpoint_diff",
+      "ecosystem_metric": "occupied_diff_endpoint",
+      "n": 10,
+      "spearman_rho": -0.5757575757575758,
+      "pearson_r": -0.6700272477061208,
+      "same_sign_count": 3,
+      "opposite_sign_count": 7,
+      "note": "Matched-seed faster minus fixed deltas"
+    },
+    {
+      "scope": "paired_ff_combined_n10",
+      "model": "CLIP",
+      "vision_metric": "clip_endpoint_diff",
+      "ecosystem_metric": "time_avg_occupied_1_1000_diff",
+      "n": 10,
+      "spearman_rho": -0.6606060606060606,
+      "pearson_r": -0.5260232791450243,
+      "same_sign_count": 3,
+      "opposite_sign_count": 7,
+      "note": "Matched-seed faster minus fixed deltas"
+    },
+    {
+      "scope": "paired_ff_combined_n10",
+      "model": "CLIP",
+      "vision_metric": "clip_endpoint_diff",
+      "ecosystem_metric": "same_mask_inside_diff_endpoint",
+      "n": 10,
+      "spearman_rho": -0.4303030303030303,
+      "pearson_r": -0.24394643413890305,
+      "same_sign_count": 4,
+      "opposite_sign_count": 6,
+      "note": "Matched-seed faster minus fixed deltas"
+    },
+    {
+      "scope": "paired_ff_combined_n10",
+      "model": "CLIP",
+      "vision_metric": "clip_endpoint_diff",
+      "ecosystem_metric": "genome_entropy_diff_endpoint",
+      "n": 10,
+      "spearman_rho": 0.5757575757575758,
+      "pearson_r": 0.658318253585157,
+      "same_sign_count": 6,
+      "opposite_sign_count": 4,
+      "note": "Matched-seed faster minus fixed deltas"
+    },
+    {
+      "scope": "paired_ff_combined_n10",
+      "model": "SigLIP",
+      "vision_metric": "siglip_mean20_diff",
+      "ecosystem_metric": "occupied_diff_endpoint",
+      "n": 10,
+      "spearman_rho": -0.28484848484848485,
+      "pearson_r": -0.4063193514970003,
+      "same_sign_count": 2,
+      "opposite_sign_count": 8,
+      "note": "Matched-seed faster minus fixed deltas"
+    },
+    {
+      "scope": "paired_ff_combined_n10",
+      "model": "SigLIP",
+      "vision_metric": "siglip_mean20_diff",
+      "ecosystem_metric": "time_avg_occupied_1_1000_diff",
+      "n": 10,
+      "spearman_rho": -0.44242424242424244,
+      "pearson_r": -0.30114879494338354,
+      "same_sign_count": 2,
+      "opposite_sign_count": 8,
+      "note": "Matched-seed faster minus fixed deltas"
+    },
+    {
+      "scope": "paired_ff_combined_n10",
+      "model": "SigLIP",
+      "vision_metric": "siglip_mean20_diff",
+      "ecosystem_metric": "same_mask_inside_diff_endpoint",
+      "n": 10,
+      "spearman_rho": -0.28484848484848485,
+      "pearson_r": -0.2937257789107777,
+      "same_sign_count": 3,
+      "opposite_sign_count": 7,
+      "note": "Matched-seed faster minus fixed deltas"
+    },
+    {
+      "scope": "paired_ff_combined_n10",
+      "model": "SigLIP",
+      "vision_metric": "siglip_mean20_diff",
+      "ecosystem_metric": "genome_entropy_diff_endpoint",
+      "n": 10,
+      "spearman_rho": 0.4303030303030303,
+      "pearson_r": 0.47861438947907725,
+      "same_sign_count": 7,
+      "opposite_sign_count": 3,
+      "note": "Matched-seed faster minus fixed deltas"
+    },
+    {
+      "scope": "paired_ff_combined_n10",
+      "model": "SigLIP",
+      "vision_metric": "siglip_endpoint_diff",
+      "ecosystem_metric": "occupied_diff_endpoint",
+      "n": 10,
+      "spearman_rho": -0.4666666666666667,
+      "pearson_r": -0.502966848909611,
+      "same_sign_count": 2,
+      "opposite_sign_count": 8,
+      "note": "Matched-seed faster minus fixed deltas"
+    },
+    {
+      "scope": "paired_ff_combined_n10",
+      "model": "SigLIP",
+      "vision_metric": "siglip_endpoint_diff",
+      "ecosystem_metric": "time_avg_occupied_1_1000_diff",
+      "n": 10,
+      "spearman_rho": -0.6363636363636364,
+      "pearson_r": -0.5941490636648142,
+      "same_sign_count": 2,
+      "opposite_sign_count": 8,
+      "note": "Matched-seed faster minus fixed deltas"
+    },
+    {
+      "scope": "paired_ff_combined_n10",
+      "model": "SigLIP",
+      "vision_metric": "siglip_endpoint_diff",
+      "ecosystem_metric": "same_mask_inside_diff_endpoint",
+      "n": 10,
+      "spearman_rho": -0.5515151515151515,
+      "pearson_r": -0.31859855781435636,
+      "same_sign_count": 3,
+      "opposite_sign_count": 7,
+      "note": "Matched-seed faster minus fixed deltas"
+    },
+    {
+      "scope": "paired_ff_combined_n10",
+      "model": "SigLIP",
+      "vision_metric": "siglip_endpoint_diff",
+      "ecosystem_metric": "genome_entropy_diff_endpoint",
+      "n": 10,
+      "spearman_rho": 0.6121212121212121,
+      "pearson_r": 0.5773799688282883,
+      "same_sign_count": 7,
+      "opposite_sign_count": 3,
+      "note": "Matched-seed faster minus fixed deltas"
+    }
+  ]
+}

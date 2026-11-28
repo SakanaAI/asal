@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "completed_runs": 10,
+  "planned_runs": 10,
+  "missing_or_failed_runs": [],
+  "matched_updates_representative": {
+    "path": "/home/sparky/Documents/School/CS 4880/coralai-food-movement-batch/results/week14/food_movement_followup/confirmation/report/matched_updates_comparison.png",
+    "representative_seed": 1106,
+    "updates": [
+      0,
+      250,
+      500,
+      750,
+      1000
+    ]
+  },
+  "condition_statistics": {
+    "fixed": {
+      "completed": 5,
+      "planned": 5,
+      "endpoint_occupied": {
+        "n": 5,
+        "mean": 23868.0,
+        "sd": 14340.002405857538,
+        "median": 19161.0,
+        "min": 11268.0,
+        "max": 48601.0
+      },
+      "endpoint_inside_source": {
+        "n": 5,
+        "mean": 3139.2,
+        "sd": 2202.4761519707768,
+        "median": 3054.0,
+        "min": 1380.0,
+        "max": 6776.0
+      },
+      "endpoint_fraction_of_source": {
+        "n": 5,
+        "mean": 0.4261164653183114,
+        "sd": 0.29896513532927604,
+        "median": 0.41455137776571194,
+        "min": 0.187321840640695,
+        "max": 0.9197773856386589
+      },
+      "endpoint_genome_shannon_bits": {
+        "n": 5,
+        "mean": 3.2915439650232936,
+        "sd": 1.7457194575450736,
+        "median": 3.428018729495851,
+        "min": 0.5495739031572794,
+        "max": 5.134990748926202
+      }
+    },
+    "faster": {
+      "completed": 5,
+      "planned": 5,
+      "endpoint_occupied": {
+        "n": 5,
+        "mean": 24458.8,
+        "sd": 14145.09747933891,
+        "median": 21726.0,
+        "min": 11631.0,
+        "max": 48644.0
+      },
+      "endpoint_inside_source": {
+        "n": 5,
+        "mean": 3020.8,
+        "sd": 2342.152044594885,
+        "median": 1935.0,
+        "min": 1224.0,
+        "max": 6781.0
+      },
+      "endpoint_fraction_of_source": {
+        "n": 5,
+        "mean": 0.4100447943531967,
+        "sd": 0.31792480583614563,
+        "median": 0.2626577982896702,
+        "min": 0.1661463282204425,
+        "max": 0.9204560879598208
+      },
+      "endpoint_genome_shannon_bits": {
+        "n": 5,
+        "mean": 3.1936501798913954,
+        "sd": 1.7651725620458802,
+        "median": 3.264154686138396,
+        "min": 0.5945248553190451,
+        "max": 5.072270835976922
+      }
+    }
+  },
+  "paired_statistics": {
+    "faster_minus_fixed": {
+      "n_pairs": 5,
+      "occupied_diff_endpoint": {
+        "n": 5,
+        "mean": 590.8,
+        "sd": 1288.8670218451553,
+        "median": 363.0,
+        "min": -689.0,
+        "max": 2746.0
+      },
+      "same_mask_inside_diff_endpoint": {
+        "n": 5,
+        "mean": 1304.0,
+        "sd": 1224.2777462651193,
+        "median": 746.0,
+        "min": 212.0,
+        "max": 2950.0
+      },
+      "same_mask_fraction_diff_endpoint": {
+        "n": 5,
+        "mean": 0.17700556535903353,
+        "sd": 0.1661840296274086,
+        "median": 0.1012623863173612,
+        "min": 0.02877697841726619,
+        "max": 0.4004343694855436
+      },
+      "positive_negative_zero_same_mask": {
+        "positive": 5,
+        "negative": 0,
+        "zero": 0
+      },
+      "positive_negative_zero_occupied": {
+        "positive": 4,
+        "negative": 1,
+        "zero": 0
+      }
+    }
+  },
+  "vision_scoring_present": false,
+  "vision_status": "not_run"
+}

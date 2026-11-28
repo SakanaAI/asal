@@ -1,0 +1,30 @@
+colorama==0.4.6
+contourpy==1.3.3
+-e git+https://github.com/brevelesgamboa/coralai-asal-4880.git@a70cfe6ccf6b46754b8bcd4978653d656da10550#egg=coralai&subdirectory=../../../coralai-food-movement-batch/external/coralai
+cycler==0.12.1
+dill==0.4.1
+filelock==4.2.4
+fonttools==4.69.1
+fsspec==2026.9.0
+Jinja2==3.1.6
+kiwisolver==1.5.1
+markdown-it-py==4.3.0
+MarkupSafe==3.0.3
+matplotlib==3.10.0
+mdurl==0.1.2
+mpmath==1.3.0
+neat-python==0.92
+networkx==3.6.1
+numpy==2.2.1
+packaging==26.4
+pillow==11.0.0
+Pygments==2.21.0
+pyparsing==3.3.3
+python-dateutil==4.0.0
+-e git+https://github.com/brevelesgamboa/coralai-asal-4880.git@a70cfe6ccf6b46754b8bcd4978653d656da10550#egg=pytorch_neat&subdirectory=../../../coralai-food-movement-batch/external/coralai/coralai/dependencies/PyTorch-NEAT
+rich==15.0.0
+sympy==1.14.0
+taichi==1.7.4
+torch==2.7.1+cpu
+typing_extensions==4.16.0
+tzdata==2026.6

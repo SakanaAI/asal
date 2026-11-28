@@ -1,0 +1,85 @@
+{
+  "command": "'/home/sparky/Documents/School/CS 4880/coralai-food-movement-batch/.venv/bin/python' scripts/score_food_movement_followup_vision.py --batch-dir results/week14/food_movement_followup/confirmation --output-dir results/week14/food_movement_followup/confirmation_vision_scoring",
+  "batch_dir": "/home/sparky/Documents/School/CS 4880/coralai-food-movement-batch/results/week14/food_movement_followup/confirmation",
+  "protocol_sha256": "82a88fdf61b58e83cfbc0b2b8d4eb718f936c4523e875171d50a8bd06d9b5081",
+  "prompt": "branching colonies",
+  "view": "rgb",
+  "completed_updates": [
+    50,
+    100,
+    150,
+    200,
+    250,
+    300,
+    350,
+    400,
+    450,
+    500,
+    550,
+    600,
+    650,
+    700,
+    750,
+    800,
+    850,
+    900,
+    950,
+    1000
+  ],
+  "n_runs": 10,
+  "n_frames_per_run": 20,
+  "runs": [
+    {
+      "run_id": "fixed/seed_1106",
+      "condition": "fixed",
+      "seed": 1106
+    },
+    {
+      "run_id": "fixed/seed_1107",
+      "condition": "fixed",
+      "seed": 1107
+    },
+    {
+      "run_id": "fixed/seed_1108",
+      "condition": "fixed",
+      "seed": 1108
+    },
+    {
+      "run_id": "fixed/seed_1109",
+      "condition": "fixed",
+      "seed": 1109
+    },
+    {
+      "run_id": "fixed/seed_1110",
+      "condition": "fixed",
+      "seed": 1110
+    },
+    {
+      "run_id": "faster/seed_1106",
+      "condition": "faster",
+      "seed": 1106
+    },
+    {
+      "run_id": "faster/seed_1107",
+      "condition": "faster",
+      "seed": 1107
+    },
+    {
+      "run_id": "faster/seed_1108",
+      "condition": "faster",
+      "seed": 1108
+    },
+    {
+      "run_id": "faster/seed_1109",
+      "condition": "faster",
+      "seed": 1109
+    },
+    {
+      "run_id": "faster/seed_1110",
+      "condition": "faster",
+      "seed": 1110
+    }
+  ],
+  "clip_scored": true,
+  "siglip_scored": true
+}

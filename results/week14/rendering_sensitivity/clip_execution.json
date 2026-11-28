@@ -1,0 +1,52 @@
+{
+  "model": {
+    "model": "openai/clip-vit-base-patch32",
+    "revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+    "snapshot": "/home/sparky/Documents/School/CS 4880/coralai-atlas-validation/.cache/atlas-hf/hub/models--openai--clip-vit-base-patch32/snapshots/3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+    "weights_sha256": "2a2994d89bebd77abba5a554789dd9152a7e25467b79d88f6bd237d2dec5051c",
+    "prompt": "branching colonies",
+    "view": "rgb",
+    "preprocessing": "RGB, 224x224 LANCZOS, float32 /255; existing CLIP normalization",
+    "device": "TFRT_CPU_0",
+    "parameter_dtypes": [
+      "float32"
+    ],
+    "model_load_seconds": 6.183449463998841,
+    "repeat_max_abs_diff": 0.0,
+    "n_runs": 20,
+    "n_frames": 400,
+    "within_run_correlation_caveat": "Descriptive within-run associations across 20 correlated frames per simulation only; NOT independent replicates.",
+    "python": "/home/sparky/Documents/School/CS 4880/coralai-atlas-validation/.venv/bin/python",
+    "platform": "Linux-7.3.4-200.fc44.x86_64-x86_64-with-glibc2.43",
+    "file_sha256": {
+      "special_tokens_map.json": "f8c0d6c39aee3f8431078ef6646567b0aba7f2246e9c54b8b99d55c22b707cbf",
+      "tokenizer_config.json": "34b7336e4bee12e0a9730eaf5189f582ef3c3eea5027f65730e5717256755aad",
+      "preprocessor_config.json": "910e70b3956ac9879ebc90b22fb3bc8a75b6a0677814500101a4c072bd7857bd",
+      "config.json": "b575ef3c36f2a057fa19e221650105052d61cc9c1a972ec15019c6261ec98770",
+      "vocab.json": "5047b556ce86ccaf6aa22b3ffccfc52d391ea4accdab9c2f2407da5b742d4363",
+      "merges.txt": "f526393189112391ce6f9795d4695f704121ce452c3aad1f5335cc41337eba85",
+      "tokenizer.json": "b556ac8c99757ffb677208af34bc8c6721572114111a6e0aaf5fa69ff0b8d842",
+      "flax_model.msgpack": "2a2994d89bebd77abba5a554789dd9152a7e25467b79d88f6bd237d2dec5051c"
+    }
+  },
+  "prompt": "branching colonies",
+  "versions": {
+    "jax": "0.4.38",
+    "jaxlib": "0.4.38",
+    "flax": "0.10.2",
+    "transformers": "4.47.1",
+    "numpy": "2.2.1",
+    "Pillow": "11.0.0"
+  },
+  "python": "/home/sparky/Documents/School/CS 4880/coralai-atlas-validation/.venv/bin/python",
+  "batch_size": 1,
+  "seconds": 193.78180230800012,
+  "peak_rss_kib": 4189392,
+  "n_scores": 4200,
+  "repeat_scores": 210,
+  "repeat_max_abs_difference": 0.0,
+  "protocol_sha256": "3a6d17f3625b40729cec3e028e695e86c952a020a662ad6691bcf03872a2f710",
+  "mappings_sha256": "ac35d0ef313c6a9a10f28207e366ff54fe8681e27517e97365271381b9701d81",
+  "frames_sha256": "d3674e994fef389de41d9bb7aa1ca14920563905b30fb5a19c477b4482ecc2a6",
+  "script_sha256": "22fe53ca8b6bc41e92348981731ea6c6fc39f7369fb7097b2cf47de861fad8ec"
+}

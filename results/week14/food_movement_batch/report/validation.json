@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "grid_shape": [
+    400,
+    400
+  ],
+  "steps": 1000,
+  "capture_interval": 50,
+  "checkpoint_interval": 50,
+  "resource_wraps": 0,
+  "completed_runs": 20,
+  "planned_runs": 20,
+  "missing_or_failed_runs": [],
+  "initial_equality_across_completed_conditions_per_seed": true,
+  "entropy_protocol": {}
+}

@@ -1,0 +1,97 @@
+scope,model,vision_metric,ecosystem_metric,n,spearman_rho,pearson_r,same_sign_count,opposite_sign_count,note
+run_level_exploratory_n20,CLIP,clip_mean20,endpoint_occupied,20,-0.1293233082706767,-0.31687666548037313,20,0,Independent simulation run summaries (1 mean per run)
+run_level_exploratory_n20,CLIP,clip_mean20,mean_occupied_1_1000,20,-0.09323308270676692,0.02620068293800636,20,0,Independent simulation run summaries (1 mean per run)
+run_level_exploratory_n20,CLIP,clip_mean20,endpoint_inside_source,20,0.03609022556390978,-0.04159581844863805,20,0,Independent simulation run summaries (1 mean per run)
+run_level_exploratory_n20,CLIP,clip_mean20,endpoint_genome_shannon_bits,20,-0.49473684210526314,-0.6171969545300905,20,0,Independent simulation run summaries (1 mean per run)
+run_level_exploratory_n20,CLIP,clip_endpoint_1000,endpoint_occupied,20,-0.4406015037593985,-0.37051501679203663,20,0,Independent simulation run summaries (1 mean per run)
+run_level_exploratory_n20,CLIP,clip_endpoint_1000,mean_occupied_1_1000,20,-0.4481203007518797,-0.20827248908448048,20,0,Independent simulation run summaries (1 mean per run)
+run_level_exploratory_n20,CLIP,clip_endpoint_1000,endpoint_inside_source,20,-0.46015037593984964,-0.37971913097092114,20,0,Independent simulation run summaries (1 mean per run)
+run_level_exploratory_n20,CLIP,clip_endpoint_1000,endpoint_genome_shannon_bits,20,0.27669172932330827,0.2465523685773508,20,0,Independent simulation run summaries (1 mean per run)
+run_level_exploratory_n20,SigLIP,siglip_mean20,endpoint_occupied,20,0.5007518796992482,0.70857182556667,0,20,Independent simulation run summaries (1 mean per run)
+run_level_exploratory_n20,SigLIP,siglip_mean20,mean_occupied_1_1000,20,0.48120300751879697,0.4829776593442942,0,20,Independent simulation run summaries (1 mean per run)
+run_level_exploratory_n20,SigLIP,siglip_mean20,endpoint_inside_source,20,0.3458646616541353,0.4839353495480638,0,20,Independent simulation run summaries (1 mean per run)
+run_level_exploratory_n20,SigLIP,siglip_mean20,endpoint_genome_shannon_bits,20,0.675187969924812,0.7450588458852373,0,20,Independent simulation run summaries (1 mean per run)
+run_level_exploratory_n20,SigLIP,siglip_endpoint_1000,endpoint_occupied,20,0.3774436090225564,0.49176557907371415,0,20,Independent simulation run summaries (1 mean per run)
+run_level_exploratory_n20,SigLIP,siglip_endpoint_1000,mean_occupied_1_1000,20,0.3473684210526316,0.29380199468319707,0,20,Independent simulation run summaries (1 mean per run)
+run_level_exploratory_n20,SigLIP,siglip_endpoint_1000,endpoint_inside_source,20,0.15338345864661654,0.15024263931541307,0,20,Independent simulation run summaries (1 mean per run)
+run_level_exploratory_n20,SigLIP,siglip_endpoint_1000,endpoint_genome_shannon_bits,20,0.8180451127819549,0.9027872372065925,0,20,Independent simulation run summaries (1 mean per run)
+run_level_confirmation_n10,CLIP,clip_mean20,endpoint_occupied,10,-0.47878787878787876,-0.9184662591836716,10,0,Independent simulation run summaries (1 mean per run)
+run_level_confirmation_n10,CLIP,clip_mean20,mean_occupied_1_1000,10,-0.7090909090909091,-0.8710966418589614,10,0,Independent simulation run summaries (1 mean per run)
+run_level_confirmation_n10,CLIP,clip_mean20,endpoint_inside_source,10,-0.06666666666666667,-0.7283360626641286,10,0,Independent simulation run summaries (1 mean per run)
+run_level_confirmation_n10,CLIP,clip_mean20,endpoint_genome_shannon_bits,10,-0.006060606060606061,0.6139733403344466,10,0,Independent simulation run summaries (1 mean per run)
+run_level_confirmation_n10,CLIP,clip_endpoint_1000,endpoint_occupied,10,-0.6363636363636364,-0.8908344406474137,10,0,Independent simulation run summaries (1 mean per run)
+run_level_confirmation_n10,CLIP,clip_endpoint_1000,mean_occupied_1_1000,10,-0.8545454545454545,-0.8973629709912269,10,0,Independent simulation run summaries (1 mean per run)
+run_level_confirmation_n10,CLIP,clip_endpoint_1000,endpoint_inside_source,10,-0.11515151515151516,-0.6498756297686566,10,0,Independent simulation run summaries (1 mean per run)
+run_level_confirmation_n10,CLIP,clip_endpoint_1000,endpoint_genome_shannon_bits,10,0.030303030303030304,0.4995379846459655,10,0,Independent simulation run summaries (1 mean per run)
+run_level_confirmation_n10,SigLIP,siglip_mean20,endpoint_occupied,10,-0.5151515151515151,-0.605252806603476,0,10,Independent simulation run summaries (1 mean per run)
+run_level_confirmation_n10,SigLIP,siglip_mean20,mean_occupied_1_1000,10,-0.28484848484848485,-0.3635247519548693,0,10,Independent simulation run summaries (1 mean per run)
+run_level_confirmation_n10,SigLIP,siglip_mean20,endpoint_inside_source,10,-0.8909090909090909,-0.855583696653364,0,10,Independent simulation run summaries (1 mean per run)
+run_level_confirmation_n10,SigLIP,siglip_mean20,endpoint_genome_shannon_bits,10,0.9757575757575757,0.9353723208336856,0,10,Independent simulation run summaries (1 mean per run)
+run_level_confirmation_n10,SigLIP,siglip_endpoint_1000,endpoint_occupied,10,-0.6121212121212121,-0.853313378435857,0,10,Independent simulation run summaries (1 mean per run)
+run_level_confirmation_n10,SigLIP,siglip_endpoint_1000,mean_occupied_1_1000,10,-0.4666666666666667,-0.7186313687193232,0,10,Independent simulation run summaries (1 mean per run)
+run_level_confirmation_n10,SigLIP,siglip_endpoint_1000,endpoint_inside_source,10,-0.8424242424242424,-0.9300028225591433,0,10,Independent simulation run summaries (1 mean per run)
+run_level_confirmation_n10,SigLIP,siglip_endpoint_1000,endpoint_genome_shannon_bits,10,0.793939393939394,0.8969659001928635,0,10,Independent simulation run summaries (1 mean per run)
+run_level_combined_n30,CLIP,clip_mean20,endpoint_occupied,30,-0.37842046718576194,-0.5123791927618366,30,0,Independent simulation run summaries (1 mean per run)
+run_level_combined_n30,CLIP,clip_mean20,mean_occupied_1_1000,30,-0.2467185761957731,-0.18107951061167213,30,0,Independent simulation run summaries (1 mean per run)
+run_level_combined_n30,CLIP,clip_mean20,endpoint_inside_source,30,-0.10789766407119021,-0.24698512730963382,30,0,Independent simulation run summaries (1 mean per run)
+run_level_combined_n30,CLIP,clip_mean20,endpoint_genome_shannon_bits,30,-0.3228031145717464,-0.15545269248581078,30,0,Independent simulation run summaries (1 mean per run)
+run_level_combined_n30,CLIP,clip_endpoint_1000,endpoint_occupied,30,-0.49810901001112345,-0.641937550248392,30,0,Independent simulation run summaries (1 mean per run)
+run_level_combined_n30,CLIP,clip_endpoint_1000,mean_occupied_1_1000,30,-0.4807563959955506,-0.4533573554035503,30,0,Independent simulation run summaries (1 mean per run)
+run_level_combined_n30,CLIP,clip_endpoint_1000,endpoint_inside_source,30,-0.36907675194660733,-0.4955213540580213,30,0,Independent simulation run summaries (1 mean per run)
+run_level_combined_n30,CLIP,clip_endpoint_1000,endpoint_genome_shannon_bits,30,0.060289210233592884,0.34009907900446656,30,0,Independent simulation run summaries (1 mean per run)
+run_level_combined_n30,SigLIP,siglip_mean20,endpoint_occupied,30,0.29521690767519465,0.30101379296452513,0,30,Independent simulation run summaries (1 mean per run)
+run_level_combined_n30,SigLIP,siglip_mean20,mean_occupied_1_1000,30,0.20845383759733035,0.27120817739266795,0,30,Independent simulation run summaries (1 mean per run)
+run_level_combined_n30,SigLIP,siglip_mean20,endpoint_inside_source,30,-0.0389321468298109,0.07662750849420047,0,30,Independent simulation run summaries (1 mean per run)
+run_level_combined_n30,SigLIP,siglip_mean20,endpoint_genome_shannon_bits,30,0.7632925472747497,0.7754621160770182,0,30,Independent simulation run summaries (1 mean per run)
+run_level_combined_n30,SigLIP,siglip_endpoint_1000,endpoint_occupied,30,0.11457174638487208,0.04010019791810409,0,30,Independent simulation run summaries (1 mean per run)
+run_level_combined_n30,SigLIP,siglip_endpoint_1000,mean_occupied_1_1000,30,0.03225806451612903,0.014450285556817176,0,30,Independent simulation run summaries (1 mean per run)
+run_level_combined_n30,SigLIP,siglip_endpoint_1000,endpoint_inside_source,30,-0.20578420467185762,-0.2061445535019939,0,30,Independent simulation run summaries (1 mean per run)
+run_level_combined_n30,SigLIP,siglip_endpoint_1000,endpoint_genome_shannon_bits,30,0.8020022246941045,0.8611442497862931,0,30,Independent simulation run summaries (1 mean per run)
+paired_ff_exploratory_n5,CLIP,clip_mean20_diff,occupied_diff_endpoint,5,-0.1,-0.3032406436679104,0,5,Matched-seed faster minus fixed deltas
+paired_ff_exploratory_n5,CLIP,clip_mean20_diff,time_avg_occupied_1_1000_diff,5,0.1,0.05704464572179412,0,5,Matched-seed faster minus fixed deltas
+paired_ff_exploratory_n5,CLIP,clip_mean20_diff,same_mask_inside_diff_endpoint,5,-0.1,-0.20628408831559236,0,5,Matched-seed faster minus fixed deltas
+paired_ff_exploratory_n5,CLIP,clip_mean20_diff,genome_entropy_diff_endpoint,5,0.5,0.3464722705931097,5,0,Matched-seed faster minus fixed deltas
+paired_ff_exploratory_n5,CLIP,clip_endpoint_diff,occupied_diff_endpoint,5,-0.5,-0.6640539824326199,2,3,Matched-seed faster minus fixed deltas
+paired_ff_exploratory_n5,CLIP,clip_endpoint_diff,time_avg_occupied_1_1000_diff,5,-0.6,-0.4410859956481556,2,3,Matched-seed faster minus fixed deltas
+paired_ff_exploratory_n5,CLIP,clip_endpoint_diff,same_mask_inside_diff_endpoint,5,-0.6,-0.05070701334092778,2,3,Matched-seed faster minus fixed deltas
+paired_ff_exploratory_n5,CLIP,clip_endpoint_diff,genome_entropy_diff_endpoint,5,0.6,0.7660366809238809,3,2,Matched-seed faster minus fixed deltas
+paired_ff_exploratory_n5,SigLIP,siglip_mean20_diff,occupied_diff_endpoint,5,-0.1,-0.4039460314396238,2,3,Matched-seed faster minus fixed deltas
+paired_ff_exploratory_n5,SigLIP,siglip_mean20_diff,time_avg_occupied_1_1000_diff,5,0.1,0.15571347681744557,2,3,Matched-seed faster minus fixed deltas
+paired_ff_exploratory_n5,SigLIP,siglip_mean20_diff,same_mask_inside_diff_endpoint,5,-0.1,-0.059388322521829,2,3,Matched-seed faster minus fixed deltas
+paired_ff_exploratory_n5,SigLIP,siglip_mean20_diff,genome_entropy_diff_endpoint,5,0.5,0.5020773577978868,3,2,Matched-seed faster minus fixed deltas
+paired_ff_exploratory_n5,SigLIP,siglip_endpoint_diff,occupied_diff_endpoint,5,-0.6,-0.4067471054231456,1,4,Matched-seed faster minus fixed deltas
+paired_ff_exploratory_n5,SigLIP,siglip_endpoint_diff,time_avg_occupied_1_1000_diff,5,-0.1,-0.24465133113136006,1,4,Matched-seed faster minus fixed deltas
+paired_ff_exploratory_n5,SigLIP,siglip_endpoint_diff,same_mask_inside_diff_endpoint,5,-0.4,0.10485905912550599,1,4,Matched-seed faster minus fixed deltas
+paired_ff_exploratory_n5,SigLIP,siglip_endpoint_diff,genome_entropy_diff_endpoint,5,0.9,0.5901240648996255,4,1,Matched-seed faster minus fixed deltas
+paired_ff_confirmation_n5,CLIP,clip_mean20_diff,occupied_diff_endpoint,5,0.9,0.7904489507256253,3,2,Matched-seed faster minus fixed deltas
+paired_ff_confirmation_n5,CLIP,clip_mean20_diff,time_avg_occupied_1_1000_diff,5,0.6,0.5611841568857562,3,2,Matched-seed faster minus fixed deltas
+paired_ff_confirmation_n5,CLIP,clip_mean20_diff,same_mask_inside_diff_endpoint,5,0.2,0.26730546958137336,2,3,Matched-seed faster minus fixed deltas
+paired_ff_confirmation_n5,CLIP,clip_mean20_diff,genome_entropy_diff_endpoint,5,-1.0,-0.9136918636375441,1,4,Matched-seed faster minus fixed deltas
+paired_ff_confirmation_n5,CLIP,clip_endpoint_diff,occupied_diff_endpoint,5,-0.2,-0.380805644062375,1,4,Matched-seed faster minus fixed deltas
+paired_ff_confirmation_n5,CLIP,clip_endpoint_diff,time_avg_occupied_1_1000_diff,5,-0.8,-0.7322437806511177,1,4,Matched-seed faster minus fixed deltas
+paired_ff_confirmation_n5,CLIP,clip_endpoint_diff,same_mask_inside_diff_endpoint,5,-0.6,-0.7174587106733493,2,3,Matched-seed faster minus fixed deltas
+paired_ff_confirmation_n5,CLIP,clip_endpoint_diff,genome_entropy_diff_endpoint,5,0.0,0.14140636493255287,3,2,Matched-seed faster minus fixed deltas
+paired_ff_confirmation_n5,SigLIP,siglip_mean20_diff,occupied_diff_endpoint,5,-0.9,-0.8238394337062364,0,5,Matched-seed faster minus fixed deltas
+paired_ff_confirmation_n5,SigLIP,siglip_mean20_diff,time_avg_occupied_1_1000_diff,5,-0.9,-0.8174969531898946,0,5,Matched-seed faster minus fixed deltas
+paired_ff_confirmation_n5,SigLIP,siglip_mean20_diff,same_mask_inside_diff_endpoint,5,-0.2,-0.5356422969926852,1,4,Matched-seed faster minus fixed deltas
+paired_ff_confirmation_n5,SigLIP,siglip_mean20_diff,genome_entropy_diff_endpoint,5,0.7,0.7896426249866796,4,1,Matched-seed faster minus fixed deltas
+paired_ff_confirmation_n5,SigLIP,siglip_endpoint_diff,occupied_diff_endpoint,5,-0.7,-0.8670138693387164,1,4,Matched-seed faster minus fixed deltas
+paired_ff_confirmation_n5,SigLIP,siglip_endpoint_diff,time_avg_occupied_1_1000_diff,5,-1.0,-0.9577816196338602,1,4,Matched-seed faster minus fixed deltas
+paired_ff_confirmation_n5,SigLIP,siglip_endpoint_diff,same_mask_inside_diff_endpoint,5,-0.6,-0.705045921125065,2,3,Matched-seed faster minus fixed deltas
+paired_ff_confirmation_n5,SigLIP,siglip_endpoint_diff,genome_entropy_diff_endpoint,5,0.6,0.7573689373028897,3,2,Matched-seed faster minus fixed deltas
+paired_ff_combined_n10,CLIP,clip_mean20_diff,occupied_diff_endpoint,10,-0.01818181818181818,-0.24660766251913993,3,7,Matched-seed faster minus fixed deltas
+paired_ff_combined_n10,CLIP,clip_mean20_diff,time_avg_occupied_1_1000_diff,10,0.2,0.10615411679299694,3,7,Matched-seed faster minus fixed deltas
+paired_ff_combined_n10,CLIP,clip_mean20_diff,same_mask_inside_diff_endpoint,10,0.17575757575757575,0.03727956076771996,2,8,Matched-seed faster minus fixed deltas
+paired_ff_combined_n10,CLIP,clip_mean20_diff,genome_entropy_diff_endpoint,10,0.10303030303030303,0.2334218010856596,6,4,Matched-seed faster minus fixed deltas
+paired_ff_combined_n10,CLIP,clip_endpoint_diff,occupied_diff_endpoint,10,-0.5757575757575758,-0.6700272477061208,3,7,Matched-seed faster minus fixed deltas
+paired_ff_combined_n10,CLIP,clip_endpoint_diff,time_avg_occupied_1_1000_diff,10,-0.6606060606060606,-0.5260232791450243,3,7,Matched-seed faster minus fixed deltas
+paired_ff_combined_n10,CLIP,clip_endpoint_diff,same_mask_inside_diff_endpoint,10,-0.4303030303030303,-0.24394643413890305,4,6,Matched-seed faster minus fixed deltas
+paired_ff_combined_n10,CLIP,clip_endpoint_diff,genome_entropy_diff_endpoint,10,0.5757575757575758,0.658318253585157,6,4,Matched-seed faster minus fixed deltas
+paired_ff_combined_n10,SigLIP,siglip_mean20_diff,occupied_diff_endpoint,10,-0.28484848484848485,-0.4063193514970003,2,8,Matched-seed faster minus fixed deltas
+paired_ff_combined_n10,SigLIP,siglip_mean20_diff,time_avg_occupied_1_1000_diff,10,-0.44242424242424244,-0.30114879494338354,2,8,Matched-seed faster minus fixed deltas
+paired_ff_combined_n10,SigLIP,siglip_mean20_diff,same_mask_inside_diff_endpoint,10,-0.28484848484848485,-0.2937257789107777,3,7,Matched-seed faster minus fixed deltas
+paired_ff_combined_n10,SigLIP,siglip_mean20_diff,genome_entropy_diff_endpoint,10,0.4303030303030303,0.47861438947907725,7,3,Matched-seed faster minus fixed deltas
+paired_ff_combined_n10,SigLIP,siglip_endpoint_diff,occupied_diff_endpoint,10,-0.4666666666666667,-0.502966848909611,2,8,Matched-seed faster minus fixed deltas
+paired_ff_combined_n10,SigLIP,siglip_endpoint_diff,time_avg_occupied_1_1000_diff,10,-0.6363636363636364,-0.5941490636648142,2,8,Matched-seed faster minus fixed deltas
+paired_ff_combined_n10,SigLIP,siglip_endpoint_diff,same_mask_inside_diff_endpoint,10,-0.5515151515151515,-0.31859855781435636,3,7,Matched-seed faster minus fixed deltas
+paired_ff_combined_n10,SigLIP,siglip_endpoint_diff,genome_entropy_diff_endpoint,10,0.6121212121212121,0.5773799688282883,7,3,Matched-seed faster minus fixed deltas

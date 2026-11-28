@@ -1,0 +1,20 @@
+{
+  "model": "openai/clip-vit-base-patch32",
+  "revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+  "snapshot": "/home/sparky/Documents/School/CS 4880/coralai-atlas-validation/.cache/atlas-hf/hub/models--openai--clip-vit-base-patch32/snapshots/3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+  "weights_sha256": "2a2994d89bebd77abba5a554789dd9152a7e25467b79d88f6bd237d2dec5051c",
+  "prompt": "branching colonies",
+  "view": "rgb",
+  "preprocessing": "RGB, 224x224 LANCZOS, float32 /255; existing CLIP normalization",
+  "device": "TFRT_CPU_0",
+  "parameter_dtypes": [
+    "float32"
+  ],
+  "model_load_seconds": 6.183449463998841,
+  "repeat_max_abs_diff": 0.0,
+  "n_runs": 20,
+  "n_frames": 400,
+  "within_run_correlation_caveat": "Descriptive within-run associations across 20 correlated frames per simulation only; NOT independent replicates.",
+  "python": "/home/sparky/Documents/School/CS 4880/coralai-atlas-validation/.venv/bin/python",
+  "platform": "Linux-7.3.4-200.fc44.x86_64-x86_64-with-glibc2.43"
+}
