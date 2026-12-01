@@ -1,0 +1,117 @@
+{
+  "validation_of_numpy_score": {
+    "runs_checked": 202,
+    "max_abs_error": 2.663738312147501e-07,
+    "tolerance": 1e-05
+  },
+  "n_unique_worlds": 45,
+  "seeds": [
+    303,
+    7,
+    13
+  ],
+  "frames_per_run": 10,
+  "asal_all_frames": {
+    "reliability": 0.4109009784761375,
+    "world_sd": 0.0007852457694490437,
+    "run_noise_sd": 0.0016285151218113161,
+    "seed_effect_sd": 0.0036779601786894787,
+    "seed_pair_rank_r": 0.30676328502415456
+  },
+  "world_effect_permutation_p": 0.003799240151969606,
+  "luck_only_best_of_n": {
+    "mean_gap": 0.0020567874049818714,
+    "p95_gap": 0.003715800390990775
+  },
+  "observed_search_selection_gain": 0.0021195263570743528,
+  "adjacent_frame_cosine": {
+    "min": 0.9444521745823082,
+    "median": 0.9906511861495471,
+    "max": 0.9995031153107321
+  },
+  "frame_sampling": {
+    "all frames": {
+      "reliability": 0.4109009784761375,
+      "world_sd": 0.0007852457694490437,
+      "run_noise_sd": 0.0016285151218113161,
+      "seed_effect_sd": 0.0036779601786894787,
+      "seed_pair_rank_r": 0.30676328502415456,
+      "rank_r_vs_asal_all_frames": 0.9999999999999999
+    },
+    "every other frame": {
+      "reliability": 0.3215750504158093,
+      "world_sd": 0.0010948363834647778,
+      "run_noise_sd": 0.002754352886340273,
+      "seed_effect_sd": 0.0038975774748538617,
+      "seed_pair_rank_r": 0.1905577514273166,
+      "rank_r_vs_asal_all_frames": 0.7476943346508562
+    },
+    "first half of frames": {
+      "reliability": 0.3722065686420944,
+      "world_sd": 0.000991989377815983,
+      "run_noise_sd": 0.0022314338464744605,
+      "seed_effect_sd": 0.002534477205271126,
+      "seed_pair_rank_r": 0.19819938515590685,
+      "rank_r_vs_asal_all_frames": 0.9296442687747035
+    },
+    "last half of frames": {
+      "reliability": 0.0,
+      "world_sd": 0.0,
+      "run_noise_sd": 0.0019385361102795978,
+      "seed_effect_sd": 0.004426077160431368,
+      "seed_pair_rank_r": -0.012165129556433915,
+      "rank_r_vs_asal_all_frames": 0.6111989459815547
+    },
+    "drop first frame": {
+      "reliability": 0.3641605364338196,
+      "world_sd": 0.0007849527458144331,
+      "run_noise_sd": 0.0017965174493144436,
+      "seed_effect_sd": 0.003925814606803315,
+      "seed_pair_rank_r": 0.2593763724198506,
+      "rank_r_vs_asal_all_frames": 0.9660079051383398
+    },
+    "last 3 frames": {
+      "reliability": 0.0,
+      "world_sd": 0.0,
+      "run_noise_sd": 0.0022378483518349836,
+      "seed_effect_sd": 0.004064905676093003,
+      "seed_pair_rank_r": -0.06429512516469038,
+      "rank_r_vs_asal_all_frames": 0.48326745718050057
+    }
+  },
+  "alternative_scores": {
+    "ASAL (max similarity to an earlier frame)": {
+      "reliability": 0.4109009784761375,
+      "world_sd": 0.0007852457694490437,
+      "run_noise_sd": 0.0016285151218113161,
+      "seed_effect_sd": 0.0036779601786894787,
+      "seed_pair_rank_r": 0.30676328502415456,
+      "rank_r_vs_asal_all_frames": 0.9999999999999999
+    },
+    "mean similarity to ALL earlier frames": {
+      "reliability": 0.5516764837531204,
+      "world_sd": 0.0019613143682962776,
+      "run_noise_sd": 0.003062396088114581,
+      "seed_effect_sd": 0.004043294256717609,
+      "seed_pair_rank_r": 0.36736934563021517,
+      "rank_r_vs_asal_all_frames": 0.9187088274044793
+    },
+    "mean consecutive-frame similarity": {
+      "reliability": 0.32167115706096355,
+      "world_sd": 0.0009244901830639661,
+      "run_noise_sd": 0.002325289403752532,
+      "seed_effect_sd": 0.0050485629348772584,
+      "seed_pair_rank_r": 0.22397891963109354,
+      "rank_r_vs_asal_all_frames": 0.9324110671936758
+    },
+    "first-vs-last frame similarity": {
+      "reliability": 0.4990947580941612,
+      "world_sd": 0.0038272354943712956,
+      "run_noise_sd": 0.0066409788490890895,
+      "seed_effect_sd": 0.004485486961138751,
+      "seed_pair_rank_r": 0.27018006148440926,
+      "rank_r_vs_asal_all_frames": 0.4409749670619236
+    }
+  },
+  "caveat": "Reliability measures repeatability, not whether the score measures 'keeps changing'."
+}

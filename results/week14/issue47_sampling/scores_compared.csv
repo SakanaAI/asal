@@ -1,0 +1,11 @@
+group,score,reliability,world_sd,run_noise_sd,seed_pair_rank_r,rank_r_vs_asal_all_frames
+frame_sampling,all frames,0.410901,0.000785,0.001629,0.306763,1.0
+frame_sampling,every other frame,0.321575,0.001095,0.002754,0.190558,0.747694
+frame_sampling,first half of frames,0.372207,0.000992,0.002231,0.198199,0.929644
+frame_sampling,last half of frames,0.0,0.0,0.001939,-0.012165,0.611199
+frame_sampling,drop first frame,0.364161,0.000785,0.001797,0.259376,0.966008
+frame_sampling,last 3 frames,0.0,0.0,0.002238,-0.064295,0.483267
+alternative_scores,ASAL (max similarity to an earlier frame),0.410901,0.000785,0.001629,0.306763,1.0
+alternative_scores,mean similarity to ALL earlier frames,0.551676,0.001961,0.003062,0.367369,0.918709
+alternative_scores,mean consecutive-frame similarity,0.321671,0.000924,0.002325,0.223979,0.932411
+alternative_scores,first-vs-last frame similarity,0.499095,0.003827,0.006641,0.27018,0.440975
