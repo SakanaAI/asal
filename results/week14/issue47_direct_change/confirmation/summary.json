@@ -1,0 +1,308 @@
+{
+  "batch_dir": "results/week14/food_movement_followup/confirmation",
+  "n_runs": 10,
+  "missing_or_skipped": [],
+  "per_run": [
+    {
+      "run_id": "fixed/seed_1106",
+      "condition": "fixed",
+      "seed": 1106,
+      "early_churn_rate": 0.10142193121855292,
+      "late_churn_rate": 0.02885634779416749,
+      "late_over_early": 0.2845178300932299,
+      "late_replacement_rate": 0.0016899607645626208,
+      "mean_occupied_late": 9669.072,
+      "snapshot_late_change": 0.0036431249999999997,
+      "snapshot_changed_from_start": 0.20670625,
+      "snapshot_ongoing_change": 0.0213746875,
+      "snapshots": 21
+    },
+    {
+      "run_id": "fixed/seed_1107",
+      "condition": "fixed",
+      "seed": 1107,
+      "early_churn_rate": 0.0051778243366542714,
+      "late_churn_rate": 0.0006568175306883624,
+      "late_over_early": 0.12685203050221183,
+      "late_replacement_rate": 6.291995841475656e-05,
+      "mean_occupied_late": 21170.15,
+      "snapshot_late_change": 0.0014012500000000002,
+      "snapshot_changed_from_start": 0.114475,
+      "snapshot_ongoing_change": 0.007630000000000002,
+      "snapshots": 21
+    },
+    {
+      "run_id": "fixed/seed_1108",
+      "condition": "fixed",
+      "seed": 1108,
+      "early_churn_rate": 0.043803672383953524,
+      "late_churn_rate": 0.012553848593002662,
+      "late_over_early": 0.28659351852885917,
+      "late_replacement_rate": 0.00042906770493773784,
+      "mean_occupied_late": 16971.358,
+      "snapshot_late_change": 0.020875625,
+      "snapshot_changed_from_start": 0.22239375,
+      "snapshot_ongoing_change": 0.030222812499999994,
+      "snapshots": 21
+    },
+    {
+      "run_id": "fixed/seed_1109",
+      "condition": "fixed",
+      "seed": 1109,
+      "early_churn_rate": 0.0162883920756182,
+      "late_churn_rate": 0.010367763072723619,
+      "late_over_early": 0.636512371791623,
+      "late_replacement_rate": 0.0008791689353756195,
+      "mean_occupied_late": 17870.13,
+      "snapshot_late_change": 0.011821874999999999,
+      "snapshot_changed_from_start": 0.17528125,
+      "snapshot_ongoing_change": 0.019360312500000004,
+      "snapshots": 21
+    },
+    {
+      "run_id": "fixed/seed_1110",
+      "condition": "fixed",
+      "seed": 1110,
+      "early_churn_rate": 0.08223913426693509,
+      "late_churn_rate": 0.018177755772280244,
+      "late_over_early": 0.22103534934205596,
+      "late_replacement_rate": 0.0022660244418889813,
+      "mean_occupied_late": 39963.128,
+      "snapshot_late_change": 0.05608249999999999,
+      "snapshot_changed_from_start": 0.36926875,
+      "snapshot_ongoing_change": 0.06446218749999999,
+      "snapshots": 21
+    },
+    {
+      "run_id": "faster/seed_1106",
+      "condition": "faster",
+      "seed": 1106,
+      "early_churn_rate": 0.09448471616870872,
+      "late_churn_rate": 0.01991023803636054,
+      "late_over_early": 0.21072443082550504,
+      "late_replacement_rate": 0.001582659810143575,
+      "mean_occupied_late": 9956.386,
+      "snapshot_late_change": 0.004130625000000001,
+      "snapshot_changed_from_start": 0.210075,
+      "snapshot_ongoing_change": 0.02148375,
+      "snapshots": 21
+    },
+    {
+      "run_id": "faster/seed_1107",
+      "condition": "faster",
+      "seed": 1107,
+      "early_churn_rate": 0.0051960019027076886,
+      "late_churn_rate": 0.000918524257502886,
+      "late_over_early": 0.1767751965264358,
+      "late_replacement_rate": 7.283900557012071e-05,
+      "mean_occupied_late": 21499.686,
+      "snapshot_late_change": 0.001684375,
+      "snapshot_changed_from_start": 0.11739375,
+      "snapshot_ongoing_change": 0.007850312500000001,
+      "snapshots": 21
+    },
+    {
+      "run_id": "faster/seed_1108",
+      "condition": "faster",
+      "seed": 1108,
+      "early_churn_rate": 0.04165625221908503,
+      "late_churn_rate": 0.009526725069774051,
+      "late_over_early": 0.22869856413557366,
+      "late_replacement_rate": 0.0004415950555728852,
+      "mean_occupied_late": 19272.004,
+      "snapshot_late_change": 0.027183125000000002,
+      "snapshot_changed_from_start": 0.23494375,
+      "snapshot_ongoing_change": 0.0342765625,
+      "snapshots": 21
+    },
+    {
+      "run_id": "faster/seed_1109",
+      "condition": "faster",
+      "seed": 1109,
+      "early_churn_rate": 0.015951223660356662,
+      "late_churn_rate": 0.008247569853889946,
+      "late_over_early": 0.5170493517928351,
+      "late_replacement_rate": 0.002306312609753255,
+      "mean_occupied_late": 17522.412,
+      "snapshot_late_change": 0.008918750000000001,
+      "snapshot_changed_from_start": 0.17015,
+      "snapshot_ongoing_change": 0.017851875,
+      "snapshots": 21
+    },
+    {
+      "run_id": "faster/seed_1110",
+      "condition": "faster",
+      "seed": 1110,
+      "early_churn_rate": 0.0825377981739748,
+      "late_churn_rate": 0.014396589477225967,
+      "late_over_early": 0.17442420073867915,
+      "late_replacement_rate": 0.00047118864696349936,
+      "mean_occupied_late": 41293.552,
+      "snapshot_late_change": 0.05190062499999999,
+      "snapshot_changed_from_start": 0.369925,
+      "snapshot_ongoing_change": 0.064150625,
+      "snapshots": 21
+    }
+  ],
+  "paired": [
+    {
+      "outcome": "late_churn_rate",
+      "primary": true,
+      "condition": "faster",
+      "reference": "fixed",
+      "n_pairs": 5,
+      "seeds": [
+        1106,
+        1107,
+        1108,
+        1109,
+        1110
+      ],
+      "paired_differences": [
+        -0.00894610975780695,
+        0.0002617067268145236,
+        -0.003027123523228611,
+        -0.002120193218833673,
+        -0.003781166295054277
+      ],
+      "mean_difference": -0.003522577213621797,
+      "positive": 1,
+      "negative": 4,
+      "zero": 0,
+      "exact_sign_flip_p": 0.125,
+      "reference_mean": 0.014122506552572476,
+      "noise_floor_sd": 0.010385262288384272,
+      "difference_over_noise_floor": 0.33919000943883104
+    },
+    {
+      "outcome": "early_churn_rate",
+      "primary": false,
+      "condition": "faster",
+      "reference": "fixed",
+      "n_pairs": 5,
+      "seeds": [
+        1106,
+        1107,
+        1108,
+        1109,
+        1110
+      ],
+      "paired_differences": [
+        -0.006937215049844195,
+        1.817756605341711e-05,
+        -0.002147420164868491,
+        -0.00033716841526153923,
+        0.0002986639070397118
+      ],
+      "mean_difference": -0.0018209924313762193,
+      "positive": 2,
+      "negative": 3,
+      "zero": 0,
+      "exact_sign_flip_p": 0.25,
+      "reference_mean": 0.0497861908563428,
+      "noise_floor_sd": 0.041434413935598095,
+      "difference_over_noise_floor": 0.04394879179916977
+    },
+    {
+      "outcome": "late_replacement_rate",
+      "primary": false,
+      "condition": "faster",
+      "reference": "fixed",
+      "n_pairs": 5,
+      "seeds": [
+        1106,
+        1107,
+        1108,
+        1109,
+        1110
+      ],
+      "paired_differences": [
+        -0.00010730095441904581,
+        9.919047155364152e-06,
+        1.2527350635147352e-05,
+        0.0014271436743776354,
+        -0.001794835794925482
+      ],
+      "mean_difference": -9.05093354352762e-05,
+      "positive": 3,
+      "negative": 2,
+      "zero": 0,
+      "exact_sign_flip_p": 0.75,
+      "reference_mean": 0.001065428361035943,
+      "noise_floor_sd": 0.0009050058325803235,
+      "difference_over_noise_floor": 0.10000967085175451
+    },
+    {
+      "outcome": "snapshot_late_change",
+      "primary": false,
+      "condition": "faster",
+      "reference": "fixed",
+      "n_pairs": 5,
+      "seeds": [
+        1106,
+        1107,
+        1108,
+        1109,
+        1110
+      ],
+      "paired_differences": [
+        0.00048750000000000095,
+        0.00028312499999999996,
+        0.006307500000000004,
+        -0.0029031249999999977,
+        -0.0041818750000000016
+      ],
+      "mean_difference": -1.3749999999989465e-06,
+      "positive": 3,
+      "negative": 2,
+      "zero": 0,
+      "exact_sign_flip_p": 1.0,
+      "reference_mean": 0.018764874999999997,
+      "noise_floor_sd": 0.0222228961119284,
+      "difference_over_noise_floor": 6.187312369520097e-05
+    },
+    {
+      "outcome": "snapshot_changed_from_start",
+      "primary": false,
+      "condition": "faster",
+      "reference": "fixed",
+      "n_pairs": 5,
+      "seeds": [
+        1106,
+        1107,
+        1108,
+        1109,
+        1110
+      ],
+      "paired_differences": [
+        0.0033687500000000037,
+        0.0029187500000000116,
+        0.012550000000000006,
+        -0.005131250000000004,
+        0.0006562500000000249
+      ],
+      "mean_difference": 0.0028725000000000083,
+      "positive": 4,
+      "negative": 1,
+      "zero": 0,
+      "exact_sign_flip_p": 0.4375,
+      "reference_mean": 0.217625,
+      "noise_floor_sd": 0.09430098442785471,
+      "difference_over_noise_floor": 0.030460975751505796
+    }
+  ],
+  "protocol": {
+    "primary_outcome": "late_churn_rate: mean over completed updates in the second half of the run of (cells newly occupied + cells newly vacant) / occupied cells before the update",
+    "comparison": "condition minus fixed on the same seed; two-sided exact sign-flip test of the paired differences",
+    "cohorts": "analyzed separately, never pooled",
+    "noise_floor": "SD across seeds of the fixed condition's late churn rate",
+    "secondary_outcomes": [
+      "early_churn_rate",
+      "late_over_early",
+      "late_replacement_rate",
+      "snapshot_late_change",
+      "snapshot_changed_from_start"
+    ],
+    "image_models_used": false
+  }
+}

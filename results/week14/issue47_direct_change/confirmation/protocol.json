@@ -1,0 +1,14 @@
+{
+  "primary_outcome": "late_churn_rate: mean over completed updates in the second half of the run of (cells newly occupied + cells newly vacant) / occupied cells before the update",
+  "comparison": "condition minus fixed on the same seed; two-sided exact sign-flip test of the paired differences",
+  "cohorts": "analyzed separately, never pooled",
+  "noise_floor": "SD across seeds of the fixed condition's late churn rate",
+  "secondary_outcomes": [
+    "early_churn_rate",
+    "late_over_early",
+    "late_replacement_rate",
+    "snapshot_late_change",
+    "snapshot_changed_from_start"
+  ],
+  "image_models_used": false
+}
